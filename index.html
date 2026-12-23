@@ -1,332 +1,346 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="noite">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Vet Medical · Hospital Veterinário 24h em Vitória</title>
+<title>Vet Medical · Hospital veterinário 24h em Vitória</title>
 <meta name="description" content="Hospital veterinário 24 horas em Santa Helena, Vitória (ES). Plantão, internação, centro cirúrgico e 11 especialidades para cães e gatos.">
-<meta name="theme-color" content="#031618">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%230B4A4F'/%3E%3Ccircle cx='45' cy='14' r='5' fill='%23E08A6F'/%3E%3Ccircle cx='54' cy='19' r='4' fill='%23E08A6F'/%3E%3Ccircle cx='57' cy='28' r='3' fill='%23E08A6F'/%3E%3Ctext x='7' y='48' font-family='Georgia' font-size='36' fill='%23F1ECDF'%3Evm%3C/text%3E%3C/svg%3E">
 <script>
-(function(){var d=document.documentElement;try{var m=localStorage.getItem('vet-modo');if(m)d.dataset.modo=m;}catch(e){}
-if(/[?&]sem-vinheta\b/.test(location.search))d.classList.add('sem-vinheta');else{try{if(sessionStorage.getItem('vet-filme'))d.classList.add('sem-vinheta');sessionStorage.setItem('vet-filme','1');}catch(e){}}
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('sem-vinheta');})();
+  // ?tema=dia|noite ou ?modo=claro|escuro; sem parâmetro: dia das 6h às 18h.
+  (function () { var q = new URLSearchParams(location.search), h = document.documentElement;
+    var m = { noite: 'noite', dia: 'dia', escuro: 'noite', claro: 'dia' };
+    var t = m[q.get('tema')] || m[q.get('modo')]; var hr = new Date().getHours();
+    h.dataset.tema = t || (hr >= 6 && hr < 18 ? 'dia' : 'noite'); })();
 </script>
-<link rel="preload" href="fontes/fraunces-normal-6.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fontes/atkinson-hyperlegible-next-normal-1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/cao.webp" as="image">
-<link rel="stylesheet" href="css/vet.css">
+<link rel="preload" href="fontes/parkinsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="img/cao.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="css/v33.css">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <a class="pular" href="#hospital">Pular para o conteúdo</a>
-<div class="filme" id="filme" aria-hidden="true">
-  <svg viewBox="0 0 1100 220"><path class="linha" pathLength="1" d="M0 130 H360 l18 -10 l14 10 H470 l16 34 l26 -150 l26 176 l18 -60 H620 l14 -14 l16 14 H780"/><circle cx="812" cy="70" r="11"/><circle cx="846" cy="52" r="11"/><circle cx="880" cy="58" r="10"/><circle cx="905" cy="82" r="9"/><text x="790" y="158">vet medical</text></svg>
-</div>
-<div class="cursor" id="cursor" aria-hidden="true"><div class="cur-anel"><span id="cur-txt"></span></div><div class="cur-ponto"></div></div>
 
-<header class="topo" id="topo">
+<!-- logo da clínica: traçada da arte original, usada no topo e no rodapé -->
+<svg class="logo-def" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><symbol id="vm-logo" viewBox="0 0 245 84"><path fill="currentColor" fill-rule="evenodd" d="M 86.08 4 C 85.69 4.03, 85.21 4.11, 85.01 4.16 C 84.54 4.29, 82.7 4.98, 82.38 5.15 C 81.84 5.42, 80.33 6.61, 79.82 7.15 C 79.01 8.02, 77.36 10.25, 77.07 10.89 C 76.92 11.2, 76.69 11.65, 76.54 11.88 C 76.24 12.35, 74.97 14.93, 74.87 15.25 C 74.84 15.36, 74.66 15.75, 74.49 16.11 C 74.31 16.47, 74.06 17.03, 73.94 17.36 C 73.83 17.69, 73.62 18.18, 73.48 18.46 C 73.34 18.73, 73.01 19.45, 72.75 20.04 C 72.49 20.64, 72.08 21.54, 71.85 22.04 C 70.86 24.22, 69.71 26.81, 69 28.46 C 67.95 30.87, 67.6 31.67, 66.82 33.31 C 66.27 34.46, 65.48 34.32, 65.08 32.99 C 64.98 32.65, 64.76 32.09, 64.58 31.75 C 64.41 31.41, 64.19 30.84, 64.08 30.5 C 63.98 30.16, 63.75 29.59, 63.57 29.23 C 63.4 28.88, 63.17 28.3, 63.07 27.94 C 62.98 27.58, 62.73 26.97, 62.53 26.57 C 62.33 26.17, 62.11 25.59, 62.03 25.28 C 61.96 24.96, 61.75 24.43, 61.57 24.08 C 61.38 23.74, 61.14 23.1, 61.03 22.67 C 60.91 22.23, 60.67 21.59, 60.49 21.25 C 60.13 20.55, 59.86 19.48, 59.78 18.36 C 59.73 17.74, 59.75 17.6, 60 16.79 C 60.22 16.1, 60.26 15.86, 60.2 15.68 C 60.05 15.25, 59.98 15.24, 53.75 15.27 C 48.4 15.29, 48.02 15.3, 47.8 15.44 C 47.68 15.53, 47.55 15.64, 47.53 15.71 C 47.45 15.91, 47.74 16.38, 48.38 17.08 C 49.13 17.91, 49.68 18.79, 50.04 19.76 C 50.2 20.15, 50.43 20.7, 50.56 20.97 C 50.7 21.24, 50.91 21.77, 51.04 22.16 C 51.16 22.55, 51.35 23.04, 51.46 23.25 C 51.57 23.47, 51.81 24.07, 51.99 24.59 C 52.17 25.11, 52.42 25.77, 52.54 26.04 C 52.67 26.32, 52.87 26.84, 53 27.21 C 53.13 27.57, 53.33 28.1, 53.46 28.38 C 53.58 28.65, 53.81 29.23, 53.96 29.67 C 54.11 30.1, 54.33 30.68, 54.46 30.96 C 54.58 31.23, 54.79 31.76, 54.91 32.13 C 55.04 32.49, 55.29 33.15, 55.48 33.58 C 55.66 34.02, 55.9 34.64, 56 34.96 C 56.1 35.28, 56.29 35.75, 56.42 36 C 56.54 36.25, 56.77 36.83, 56.92 37.29 C 57.07 37.75, 57.31 38.37, 57.46 38.67 C 57.61 38.96, 57.81 39.49, 57.92 39.83 C 58.02 40.18, 58.15 40.55, 58.21 40.67 C 58.38 41, 58.76 41.34, 59.17 41.53 C 59.51 41.69, 59.72 41.71, 61.72 41.74 C 64.13 41.77, 64.41 41.73, 64.81 41.31 C 65.17 40.94, 65.79 39.83, 66.01 39.17 C 66.11 38.87, 66.33 38.34, 66.5 38 C 66.67 37.66, 66.93 37.04, 67.08 36.63 C 67.23 36.21, 67.46 35.67, 67.59 35.41 C 67.71 35.16, 67.95 34.63, 68.11 34.25 C 68.27 33.86, 68.69 32.89, 69.04 32.08 C 70.38 29.05, 71.42 26.64, 72 25.25 C 73.59 21.43, 74.71 19.23, 75.78 17.8 C 76.84 16.39, 78.66 14.8, 79.88 14.22 C 81.82 13.28, 82.11 13.18, 83.04 13.04 C 83.55 12.97, 84.37 12.84, 84.88 12.75 C 85.38 12.66, 86.15 12.55, 86.6 12.5 C 87.82 12.37, 89.16 12.1, 89.65 11.87 C 90.18 11.63, 90.75 11.06, 91.32 10.21 C 91.85 9.41, 91.94 9.09, 91.9 8.03 C 91.87 7.25, 91.85 7.14, 91.55 6.56 C 90.98 5.43, 90 4.56, 88.86 4.18 C 88.28 3.98, 87.09 3.9, 86.08 4 M 110.91 9.06 C 110.63 9.25, 110.43 9.52, 110.03 10.22 C 109.55 11.07, 108.7 12.13, 107.94 12.83 C 107.24 13.48, 105.92 14.39, 105.22 14.72 C 104.54 15.03, 102.65 15.57, 101.59 15.76 C 100.56 15.95, 100.22 16.07, 100.08 16.34 C 99.85 16.76, 100.24 17.04, 101.22 17.17 C 102.03 17.27, 102.4 17.46, 102.62 17.88 C 102.79 18.2, 102.79 18.3, 102.81 26.21 C 102.82 30.61, 102.84 34.7, 102.86 35.29 C 102.92 36.82, 103.08 37.52, 103.64 38.66 C 104.15 39.69, 104.72 40.38, 105.7 41.16 C 106.53 41.82, 106.75 41.9, 108.47 42.14 L 110.02 42.36 111.45 42.17 C 113.34 41.93, 113.57 41.87, 114.05 41.55 C 114.28 41.41, 114.68 41.15, 114.96 40.98 C 115.51 40.65, 116.35 39.82, 116.69 39.27 C 116.95 38.87, 117.33 37.78, 117.33 37.47 C 117.33 37.19, 117.11 36.98, 116.89 37.05 C 116.79 37.08, 116.39 37.28, 116 37.5 C 115.14 37.99, 114.51 38.14, 113.81 38.01 C 112.86 37.83, 112.33 37.38, 112.11 36.56 C 111.9 35.8, 111.84 32.41, 111.9 25.08 C 111.97 17.33, 111.94 17.73, 112.47 17.37 C 112.68 17.23, 112.95 17.2, 114.61 17.15 C 116.18 17.1, 116.57 17.06, 116.82 16.94 C 117.3 16.71, 117.27 16.28, 116.75 16.06 C 116.64 16.01, 115.69 15.95, 114.65 15.92 C 112.55 15.87, 112.48 15.85, 112.13 15.24 C 111.97 14.98, 111.96 14.77, 111.92 12.21 C 111.87 9.43, 111.85 9.18, 111.55 8.98 C 111.39 8.88, 111.13 8.91, 110.91 9.06 M 85.5 15.38 C 85.39 15.4, 84.65 15.57, 83.88 15.76 C 82.69 16.04, 82.28 16.18, 81.36 16.63 C 79.55 17.51, 78.26 18.59, 76.84 20.42 C 76.12 21.35, 75.06 23.4, 74.92 24.14 C 74.87 24.41, 74.7 25.06, 74.54 25.58 C 74.14 26.9, 74.08 27.33, 74.07 28.92 C 74.07 30.36, 74.19 31.2, 74.51 32.01 C 74.59 32.24, 74.76 32.8, 74.87 33.27 C 75.11 34.25, 76.02 36.13, 76.7 37.06 C 77.28 37.85, 79.09 39.62, 79.87 40.16 C 80.23 40.41, 80.89 40.77, 81.33 40.96 C 81.77 41.15, 82.33 41.42, 82.58 41.56 C 83.1 41.85, 83.48 41.93, 85.38 42.13 C 87.4 42.35, 88.07 42.36, 89.15 42.21 C 89.69 42.14, 90.55 42.04, 91.07 42 C 91.87 41.93, 92.08 41.88, 92.48 41.67 C 92.74 41.53, 93.37 41.22, 93.88 40.97 C 95.64 40.12, 97.22 38.55, 98.23 36.64 C 98.89 35.39, 99.01 35.09, 99.02 34.53 C 99.03 33.94, 98.95 33.75, 98.69 33.75 C 98.52 33.75, 98.24 33.98, 97.46 34.78 C 95.98 36.3, 95.13 36.75, 93.12 37.07 C 91.72 37.3, 90.8 37.29, 89.48 37.05 C 88.29 36.82, 87.77 36.61, 86.88 36 C 85.48 35.03, 84.59 33.73, 83.83 31.54 C 83.29 29.97, 83.14 29.28, 83.19 28.57 C 83.23 27.96, 83.37 27.67, 83.73 27.44 C 83.94 27.3, 84.45 27.29, 91.16 27.25 C 98.16 27.21, 98.38 27.2, 98.71 27.04 C 99.18 26.81, 99.42 26.41, 99.42 25.88 C 99.42 25.65, 99.32 24.9, 99.21 24.21 C 99.02 23.04, 98.97 22.9, 98.52 22 C 97.58 20.14, 96.73 19.08, 95.28 17.99 C 94.6 17.48, 92.78 16.44, 92.13 16.18 C 91.99 16.13, 91.26 15.93, 90.5 15.74 L 89.13 15.38 87.42 15.37 C 86.48 15.36, 85.61 15.37, 85.5 15.38 M 86.75 16.86 C 86.26 17, 85.88 17.24, 85.44 17.68 C 84.95 18.19, 84.31 19.28, 84.1 20.01 C 83.99 20.35, 83.78 21.04, 83.62 21.55 C 83.27 22.67, 83.14 23.58, 83.18 24.58 C 83.21 25.27, 83.23 25.34, 83.45 25.58 C 83.59 25.72, 83.84 25.87, 84.02 25.92 C 84.22 25.98, 85.42 26, 87.23 25.98 C 90.07 25.96, 90.13 25.95, 90.39 25.77 C 90.82 25.47, 90.92 25.14, 90.92 24.07 C 90.92 22.69, 90.79 21.88, 90.42 20.83 C 90.23 20.33, 90.03 19.68, 89.95 19.4 C 89.77 18.71, 89.51 18.2, 89.04 17.69 C 88.4 16.97, 87.51 16.65, 86.75 16.86 M 23.17 21.13 C 22.3 21.37, 21.26 21.99, 20.54 22.71 C 19.39 23.85, 19.07 24.48, 18.91 25.9 C 18.76 27.21, 18.96 28.55, 19.43 29.43 C 19.92 30.36, 21.16 31.5, 22.1 31.9 C 23.51 32.51, 25.63 32.49, 27 31.87 C 27.69 31.55, 28.61 30.8, 29.08 30.18 C 29.72 29.34, 29.91 28.89, 30.01 27.99 C 30.11 27.14, 30.05 25.23, 29.91 24.74 C 29.8 24.31, 29.19 23.5, 28.38 22.7 C 27.64 21.97, 26.63 21.37, 25.7 21.13 C 25.09 20.97, 23.78 20.97, 23.17 21.13 M 38.7 28 C 37.77 28.1, 36.71 28.75, 35.89 29.73 C 35.18 30.59, 34.92 31.39, 34.92 32.75 C 34.92 34.2, 35.23 35.03, 36.18 36.04 C 36.68 36.58, 36.89 36.73, 37.53 37.04 C 38.93 37.71, 39.61 37.81, 40.64 37.49 C 41.97 37.08, 42.92 36.49, 43.51 35.71 C 43.96 35.11, 44.5 33.5, 44.5 32.73 C 44.5 32.17, 44.16 30.89, 43.85 30.29 C 43.54 29.68, 42.03 28.37, 41.36 28.14 C 40.95 27.99, 39.47 27.91, 38.7 28 M 8.52 28.21 C 7.78 28.42, 6.43 29.15, 5.95 29.6 C 5.07 30.43, 4.51 31.66, 4.44 32.93 C 4.39 33.8, 4.49 34.3, 4.92 35.22 C 5.38 36.22, 6.22 37.06, 7.33 37.62 C 8.18 38.05, 10.41 38.06, 11.28 37.64 C 12.27 37.15, 13.36 36.11, 13.75 35.27 C 14 34.74, 14.11 33.83, 14.06 32.71 C 14 31.47, 13.93 31.25, 13.42 30.47 C 12.82 29.58, 12.39 29.22, 11.21 28.65 C 10.3 28.21, 10.1 28.15, 9.57 28.12 C 9.18 28.1, 8.8 28.13, 8.52 28.21 M 23.2 36.08 C 22.83 36.14, 22.16 36.32, 19.93 36.97 C 18.33 37.43, 15.27 39.46, 13.81 41.03 C 13.04 41.86, 11.31 44.32, 11.09 44.92 C 11.02 45.08, 10.78 45.64, 10.54 46.17 C 10.04 47.25, 9.96 47.63, 9.83 49.33 C 9.73 50.65, 9.83 52.33, 10.04 53.06 C 10.31 53.96, 11.47 55.37, 12.31 55.81 C 12.57 55.95, 13 56.12, 13.25 56.19 C 14.13 56.44, 14.4 56.44, 15.38 56.22 C 17.07 55.83, 18.24 55.75, 19.33 55.92 C 20.1 56.05, 20.51 56.25, 20.99 56.75 C 21.58 57.37, 21.81 57.85, 22.05 58.97 C 22.28 60.03, 22.66 60.92, 23.09 61.44 C 23.52 61.97, 24.47 62.33, 25.37 62.33 C 25.83 62.33, 27.1 62.12, 27.58 61.96 C 28.24 61.73, 29.64 60.83, 30.45 60.11 C 32.9 57.92, 34.5 55.46, 35.8 51.91 C 36.38 50.31, 36.43 46.22, 35.9 44.21 C 35.8 43.83, 35.08 42.09, 34.77 41.46 C 34.16 40.25, 32.55 38.52, 31.2 37.61 C 30.54 37.18, 30.25 37.05, 28.99 36.64 C 28.19 36.39, 27.3 36.14, 27 36.09 C 26.39 35.99, 23.85 35.99, 23.2 36.08 M 43.36 43.87 C 43.08 43.93, 42.7 44.05, 42.53 44.14 C 42.1 44.34, 41.46 45.02, 41.2 45.55 C 40.78 46.41, 40.77 47.89, 41.18 48.71 C 41.46 49.28, 42.22 49.95, 42.98 50.31 C 43.58 50.6, 43.68 50.63, 44.38 50.63 C 45.09 50.63, 45.17 50.61, 45.8 50.3 C 46.6 49.9, 47.36 49.17, 47.72 48.45 C 47.94 48.01, 47.96 47.88, 47.96 47.13 C 47.95 46.37, 47.93 46.25, 47.72 45.84 C 47.39 45.22, 46.89 44.55, 46.58 44.33 C 45.93 43.87, 44.36 43.64, 43.36 43.87 M 148.21 46.08 C 147.46 46.26, 147.39 46.49, 147.75 47.47 C 147.98 48.11, 148.02 48.36, 148.09 49.5 C 148.18 51.14, 148.18 53.12, 148.09 53.86 C 147.97 54.79, 147.53 55.07, 146.89 54.63 C 146.72 54.51, 146.44 54.32, 146.27 54.2 C 145.78 53.86, 144.41 53.19, 143.91 53.05 C 143.07 52.82, 141.8 52.73, 139.92 52.77 C 137.72 52.83, 137.34 52.91, 135.81 53.63 C 134.21 54.38, 133.36 54.98, 132.24 56.15 C 131.22 57.22, 130.57 58.14, 130.12 59.13 C 129.96 59.49, 129.72 60, 129.59 60.25 C 129.25 60.9, 129.11 61.37, 129 62.17 C 128.95 62.56, 128.79 63.36, 128.65 63.96 C 128.41 64.94, 128.38 65.17, 128.38 66.42 C 128.38 67.65, 128.4 67.89, 128.61 68.71 C 128.73 69.21, 128.91 70.08, 128.99 70.64 C 129.14 71.6, 129.19 71.75, 129.79 73.02 C 130.56 74.66, 131.11 75.49, 131.97 76.38 C 132.83 77.25, 133.32 77.61, 134.64 78.33 C 135.67 78.9, 135.81 78.95, 136.93 79.18 C 137.84 79.37, 138.44 79.44, 139.42 79.47 C 140.63 79.51, 140.82 79.5, 142.46 79.21 L 144.21 78.91 145.71 78.17 C 146.53 77.75, 147.29 77.42, 147.39 77.42 C 147.65 77.42, 147.9 77.66, 148.19 78.21 C 148.67 79.1, 148.32 79.04, 153.64 79.04 C 158.18 79.04, 158.24 79.04, 158.47 78.87 C 158.82 78.61, 158.81 78.39, 158.43 77.81 C 158.24 77.52, 157.96 76.92, 157.79 76.46 C 157.63 76, 157.41 75.4, 157.31 75.13 L 157.13 74.63 157.08 60.75 C 157.04 47.69, 157.03 46.86, 156.89 46.61 C 156.58 46.04, 156.64 46.04, 152.33 46.03 C 150.2 46.02, 148.35 46.04, 148.21 46.08 M 164.46 46.15 C 163.91 46.34, 163.67 46.69, 163.67 47.3 C 163.67 47.78, 163.91 48.67, 164.21 49.26 C 164.46 49.75, 165.36 50.59, 165.93 50.86 C 167.79 51.74, 169.98 51.42, 171.35 50.07 C 172.09 49.35, 172.69 48.16, 172.74 47.34 C 172.76 46.83, 172.75 46.76, 172.54 46.52 C 172.13 46.03, 171.87 46, 168.17 46 C 165.29 46.01, 164.82 46.03, 164.46 46.15 M 230.04 46.08 C 229.63 46.18, 229.42 46.33, 229.36 46.55 C 229.31 46.77, 229.33 46.86, 229.71 47.9 C 230.06 48.89, 230.09 50.19, 230.06 63.04 C 230.04 73.93, 230.03 74.74, 229.89 75.15 C 229.7 75.7, 229.3 76.1, 228.71 76.33 C 227.76 76.68, 227.21 76.5, 226.8 75.68 C 226.43 74.95, 226.42 74.7, 226.42 68.68 C 226.42 63.05, 226.41 62.93, 226.21 61.38 C 226.09 60.5, 225.96 59.66, 225.91 59.5 C 225.85 59.34, 225.57 58.74, 225.28 58.17 C 224.86 57.35, 224.6 56.96, 224.06 56.36 C 223.39 55.6, 222.5 54.78, 221.91 54.37 C 221.64 54.18, 220.22 53.52, 219.31 53.16 C 218.52 52.84, 217.08 52.73, 214.46 52.78 C 211.55 52.83, 211.12 52.9, 209.36 53.59 C 208.09 54.1, 207.5 54.42, 206.71 55.06 C 206.24 55.43, 205.33 56.86, 205.12 57.54 C 204.86 58.41, 205.03 59.27, 205.62 60.07 C 206.09 60.71, 206.58 61.07, 207.58 61.51 C 209.12 62.18, 209.14 62.45, 207.71 63.29 C 206.42 64.05, 205.63 64.78, 204.88 65.94 C 204.2 66.98, 204.09 67.23, 203.77 68.48 C 203.33 70.19, 203.23 70.8, 203.29 71.42 C 203.36 72.13, 204.05 74.94, 204.27 75.37 C 204.76 76.34, 205.95 77.62, 207 78.29 C 207.89 78.86, 208.18 78.97, 209.52 79.25 C 211.16 79.59, 212.2 79.59, 213.96 79.25 C 215.49 78.95, 215.71 78.86, 216.78 78.13 C 217.82 77.43, 218.01 77.33, 218.36 77.33 C 218.66 77.33, 219.11 77.62, 219.5 78.04 C 220.13 78.73, 220.78 79.02, 222.33 79.33 C 223.52 79.57, 224.97 79.54, 226.08 79.24 C 226.79 79.06, 226.81 79.06, 233.21 79.07 C 240.1 79.08, 240.09 79.08, 240.32 78.66 C 240.49 78.35, 240.4 78.11, 239.84 77.36 C 238.95 76.19, 239.05 77.97, 239 61.37 C 238.96 47.62, 238.95 46.77, 238.81 46.56 C 238.46 46.03, 238.61 46.04, 234.25 46.03 C 232.07 46.02, 230.18 46.04, 230.04 46.08 M 70.63 52.76 C 69.17 52.85, 68.53 53.01, 67.29 53.61 C 66.3 54.08, 65.58 54.56, 64.26 55.62 C 64.06 55.78, 63.83 55.92, 63.75 55.92 C 63.27 55.92, 63.1 55.59, 63.03 54.57 C 63 54.14, 62.93 53.69, 62.86 53.56 C 62.62 53.08, 62.12 53.04, 61.24 53.45 C 60.85 53.63, 60.27 53.8, 59.67 53.92 C 59.14 54.02, 58.37 54.2, 57.96 54.34 C 56.81 54.7, 56.51 54.75, 54.64 54.87 C 52.69 54.99, 52.48 55.06, 52.43 55.58 C 52.41 55.79, 52.5 55.97, 52.92 56.52 C 53.53 57.33, 53.71 57.66, 53.9 58.35 C 54.03 58.83, 54.04 59.56, 54.04 67.04 C 54.04 74.53, 54.03 75.25, 53.9 75.73 C 53.71 76.4, 53.5 76.82, 52.94 77.58 C 52.42 78.3, 52.39 78.58, 52.78 78.87 C 53.01 79.04, 53.08 79.04, 58.34 79.06 C 61.91 79.08, 63.79 79.06, 64.01 79 C 64.4 78.89, 64.62 78.6, 64.55 78.27 C 64.52 78.15, 64.29 77.76, 64.04 77.42 C 63.33 76.45, 63.16 76.06, 63.08 75.11 C 62.98 73.96, 62.98 60.22, 63.08 59.67 C 63.21 58.98, 63.4 58.67, 64.12 57.95 C 64.86 57.22, 65.15 57.06, 66.45 56.73 C 67.24 56.53, 67.92 56.56, 68.77 56.83 C 69.75 57.14, 70.61 58.15, 70.84 59.26 C 70.96 59.85, 70.96 74.78, 70.83 75.54 C 70.72 76.24, 70.51 76.72, 69.96 77.5 C 69.34 78.37, 69.34 78.7, 69.94 78.96 C 70.2 79.07, 70.94 79.08, 75.43 79.08 C 81 79.07, 81.18 79.06, 81.41 78.66 C 81.58 78.36, 81.49 78.13, 80.95 77.41 C 80.32 76.58, 80.17 76.22, 80.08 75.31 C 80.04 74.89, 80 71.02, 79.99 66.71 C 79.97 57.79, 79.91 58.57, 80.73 57.76 C 81.33 57.18, 81.74 56.98, 82.9 56.7 C 83.89 56.46, 84.09 56.47, 85.1 56.8 C 86.23 57.17, 86.73 57.64, 87.13 58.71 C 87.63 60.03, 87.6 59.68, 87.67 67.5 C 87.72 73.83, 87.74 74.78, 87.87 75.29 C 88.13 76.39, 88.6 77.19, 89.47 78.04 C 90.15 78.71, 90.64 78.96, 91.8 79.26 C 92.63 79.47, 92.93 79.5, 93.88 79.5 C 94.82 79.5, 95.12 79.46, 95.93 79.26 C 97.18 78.94, 97.61 78.73, 98.22 78.13 C 98.75 77.6, 98.97 77.15, 98.88 76.79 C 98.8 76.46, 98.56 76.39, 97.97 76.5 C 97.35 76.61, 97.13 76.55, 96.77 76.13 C 96.18 75.46, 96.22 76.06, 96.16 67.29 C 96.1 59.7, 96.07 58.74, 95.84 58.13 C 95.69 57.73, 94.83 56.07, 94.57 55.7 C 94.13 55.04, 93.46 54.39, 92.78 53.95 C 91.14 52.89, 90.77 52.8, 88.17 52.79 C 85.78 52.79, 85.37 52.87, 83.81 53.59 C 82.38 54.26, 81.71 54.71, 80.81 55.6 C 80.41 56, 79.96 56.39, 79.82 56.46 C 79.36 56.7, 79.15 56.58, 77.84 55.25 C 76.81 54.22, 76.51 53.96, 75.88 53.6 C 75.46 53.37, 74.96 53.13, 74.75 53.06 C 73.93 52.78, 72.21 52.66, 70.63 52.76 M 109.96 52.88 C 109.14 53, 108.59 53.16, 107.98 53.47 C 107.77 53.58, 107.35 53.75, 107.06 53.87 C 106.76 53.98, 106.36 54.17, 106.16 54.3 C 105.52 54.7, 104.22 55.68, 103.76 56.12 C 102.94 56.89, 101.77 58.52, 101.25 59.61 C 100.75 60.66, 100.18 62.38, 100.09 63.09 C 99.86 65.12, 99.93 68.23, 100.24 69.39 C 100.43 70.08, 101.1 71.91, 101.34 72.37 C 102.06 73.74, 103.13 75.22, 103.98 76 C 104.87 76.82, 106.2 77.74, 106.98 78.09 C 107.38 78.26, 107.92 78.52, 108.19 78.66 C 108.71 78.93, 108.9 78.97, 110.92 79.29 C 112.9 79.6, 114.12 79.58, 116.29 79.21 L 117.95 78.93 119.21 78.3 C 121.72 77.05, 122.94 75.84, 124.17 73.4 C 124.77 72.21, 124.86 71.97, 124.89 71.48 C 124.94 70.86, 124.83 70.46, 124.58 70.39 C 124.34 70.33, 124.12 70.54, 123.78 71.14 C 123.36 71.89, 122.69 72.54, 121.75 73.12 C 120.84 73.69, 120.39 73.87, 119.75 73.96 C 119.5 73.99, 118.95 74.09, 118.54 74.18 C 117.46 74.42, 116.61 74.4, 115.12 74.1 C 113.59 73.78, 113.59 73.78, 112.94 73.3 C 112.11 72.68, 111.63 72.21, 111.02 71.43 C 110.37 70.62, 110.21 70.34, 110.03 69.72 C 109.96 69.48, 109.73 68.92, 109.53 68.47 C 108.7 66.65, 108.89 64.77, 109.92 64.45 C 110.12 64.4, 111.42 64.39, 113.92 64.42 C 115.96 64.46, 119.05 64.49, 120.79 64.49 C 124.47 64.5, 124.49 64.49, 124.83 63.8 C 125.01 63.44, 125.01 63.33, 124.99 61.97 L 124.96 60.52 124.4 59.4 C 123.16 56.92, 121.01 54.88, 118.5 53.81 C 116.21 52.83, 115.76 52.75, 112.78 52.76 C 111.55 52.76, 110.4 52.81, 109.96 52.88 M 186.79 52.84 C 185.72 52.98, 184.95 53.25, 183.12 54.08 C 181.82 54.67, 180.37 55.86, 179.14 57.33 C 178.61 57.97, 178.35 58.39, 177.78 59.54 C 177.18 60.77, 177.07 61.06, 176.96 61.72 C 176.89 62.15, 176.72 62.86, 176.58 63.3 C 176.08 64.93, 176.08 66.93, 176.58 68.68 C 176.72 69.16, 176.91 69.92, 177 70.39 C 177.24 71.58, 178.14 73.38, 179.12 74.59 C 180.5 76.32, 181.7 77.28, 183.73 78.29 C 185.13 78.98, 184.95 78.93, 186.9 79.25 C 188.96 79.6, 190.31 79.6, 192.33 79.25 C 193.13 79.11, 193.96 78.93, 194.17 78.86 C 194.78 78.63, 196.55 77.63, 197.12 77.17 C 198.91 75.74, 199.93 73.9, 200.53 70.98 C 200.68 70.28, 200.61 69.88, 200.37 69.93 C 200.3 69.95, 199.76 70.5, 199.18 71.16 C 198.11 72.38, 197.42 73.01, 196.6 73.51 C 196.24 73.72, 195.85 73.85, 194.84 74.06 C 193.28 74.4, 192.52 74.42, 191.46 74.18 C 191.05 74.09, 190.49 73.97, 190.23 73.92 C 189.58 73.79, 188.95 73.35, 188 72.36 C 187.28 71.61, 187.16 71.43, 186.65 70.41 C 186.32 69.74, 186.06 69.09, 186 68.79 C 185.95 68.52, 185.78 67.75, 185.62 67.08 C 185.47 66.42, 185.3 65.56, 185.25 65.17 C 185.14 64.27, 185.14 62.18, 185.25 61.21 C 185.37 60.22, 185.98 57.24, 186.18 56.7 C 186.54 55.73, 187.56 54.58, 188.4 54.19 C 188.99 53.92, 189.8 53.91, 190.35 54.17 C 190.8 54.38, 191.6 55.18, 191.78 55.6 C 191.84 55.76, 191.98 56.42, 192.07 57.05 C 192.25 58.29, 192.98 60.71, 193.38 61.38 C 193.63 61.82, 194.41 62.54, 194.91 62.79 C 195.85 63.27, 197.7 63.29, 198.58 62.83 C 199 62.61, 199.7 61.86, 199.95 61.36 C 200.29 60.69, 200.44 59.96, 200.39 59.29 C 200.33 58.48, 199.98 57.49, 199.53 56.82 C 198.79 55.72, 197.09 54.38, 195.84 53.9 C 195.49 53.77, 194.91 53.53, 194.54 53.38 C 193.43 52.9, 192.78 52.82, 189.92 52.79 C 188.52 52.77, 187.11 52.8, 186.79 52.84 M 171.75 53.28 C 171.59 53.35, 171.29 53.47, 171.08 53.57 C 170.87 53.66, 170.25 53.82, 169.7 53.92 C 169.16 54.02, 168.43 54.19, 168.08 54.3 C 166.95 54.65, 166.31 54.76, 164.68 54.87 C 162.84 54.99, 162.65 55.06, 162.6 55.6 C 162.58 55.85, 162.65 55.98, 163.07 56.51 C 164.17 57.88, 164.11 57.34, 164.15 66.21 C 164.18 73.72, 164.13 75.35, 163.88 76.22 C 163.75 76.63, 163.49 77.07, 162.96 77.75 C 162.59 78.22, 162.59 78.6, 162.94 78.87 C 163.18 79.04, 163.24 79.04, 168.57 79.06 C 173.58 79.08, 173.98 79.08, 174.25 78.94 C 174.41 78.85, 174.57 78.7, 174.62 78.57 C 174.68 78.38, 174.65 78.26, 174.38 77.83 C 173.97 77.17, 173.38 75.97, 173.19 75.41 C 173.05 74.99, 173.04 74.3, 173 64.37 C 172.96 54.35, 172.95 53.77, 172.81 53.56 C 172.67 53.34, 172.36 53.16, 172.14 53.17 C 172.09 53.17, 171.91 53.22, 171.75 53.28 M 112.38 54.1 C 111.76 54.33, 110.92 55.1, 110.4 55.91 C 110.27 56.12, 110.07 56.6, 109.95 56.98 C 109.84 57.37, 109.61 57.97, 109.46 58.32 C 109.08 59.18, 108.97 59.87, 109.01 61.19 C 109.04 62.17, 109.07 62.33, 109.25 62.66 C 109.63 63.33, 109.61 63.33, 112.64 63.34 C 115.41 63.35, 115.79 63.31, 116.2 62.99 C 116.67 62.62, 116.8 62.06, 116.66 60.93 C 116.52 59.7, 115.94 56.98, 115.72 56.47 C 115.3 55.52, 114.48 54.54, 113.83 54.21 C 113.49 54.03, 112.71 53.97, 112.38 54.1 M 215.25 54.14 C 214.93 54.25, 214.47 54.64, 214.29 54.95 C 214.04 55.39, 213.95 55.8, 213.8 57.22 C 213.73 57.86, 213.62 58.53, 213.56 58.71 C 213.4 59.15, 212.82 60.3, 212.5 60.8 C 212.12 61.41, 212.16 61.43, 213.95 61.4 C 215.4 61.38, 215.49 61.38, 216.24 61.61 C 217.15 61.89, 217.47 61.87, 217.78 61.5 C 217.9 61.35, 218.01 61.09, 218.05 60.86 C 218.13 60.34, 218.03 57.19, 217.92 56.51 C 217.76 55.58, 217.11 54.6, 216.4 54.24 C 216.11 54.09, 215.53 54.04, 215.25 54.14 M 142 55 C 140.84 55.25, 139.52 56.81, 138.92 58.64 C 138.75 59.18, 138.52 59.83, 138.42 60.08 C 138.05 61, 138 61.55, 137.95 64.83 C 137.89 68.6, 137.98 70.31, 138.29 71.15 C 138.4 71.46, 138.62 72.07, 138.78 72.52 C 139.14 73.51, 139.2 73.63, 139.8 74.5 C 140.42 75.4, 140.71 75.69, 141.65 76.31 C 142.52 76.89, 142.79 76.97, 144 76.94 C 144.95 76.92, 145.41 76.79, 146.04 76.37 C 146.69 75.94, 147.61 75.03, 147.83 74.6 C 147.94 74.37, 148.04 73.96, 148.09 73.51 C 148.19 72.56, 148.18 63.01, 148.08 61.63 C 147.98 60.28, 147.89 59.98, 147.11 58.36 C 146.51 57.1, 146.45 57.02, 145.72 56.29 C 144.71 55.28, 144.17 55, 143.12 54.96 C 142.71 54.94, 142.21 54.96, 142 55 M 215.34 63.42 C 215.13 63.51, 214.8 63.73, 214.59 63.89 C 213.68 64.61, 213.33 65.19, 212.78 66.9 C 212.23 68.6, 212.13 69.36, 212.19 71.5 C 212.23 73.22, 212.29 73.46, 212.87 74.71 C 213.14 75.29, 213.32 75.55, 213.67 75.86 C 214.69 76.78, 215.38 76.91, 216.44 76.38 C 217.27 75.97, 217.7 75.59, 217.89 75.1 C 218.03 74.74, 218.04 74.36, 218.04 69.79 C 218.04 64.98, 218.04 64.87, 217.87 64.5 C 217.39 63.46, 216.29 62.99, 215.34 63.42"/><g fill="currentColor" font-family="Parkinsans, sans-serif" font-weight="400" font-size="9.297"><text x="133.5" y="24.817" textLength="72.5" lengthAdjust="spacing">HOSPITAL</text><text x="133.917" y="37.45" textLength="99" lengthAdjust="spacing">VETERINÁRIO</text></g></symbol></svg>
+<header class="topo">
   <a class="marca" href="#inicio" aria-label="Vet Medical, hospital veterinário 24 horas, voltar ao início">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="20" fill="#F1ECDF"/><text x="7" y="46" font-family="Fraunces, Georgia, serif" font-size="38" font-weight="600" letter-spacing="-2.5" fill="#0B4A4F">vm</text><circle cx="45" cy="14" r="4" fill="#E08A6F"/><circle cx="53" cy="18" r="3.2" fill="#E08A6F"/><circle cx="57.5" cy="26" r="2.4" fill="#E08A6F"/></svg>
-    <span><b>vet medical</b><small>Hospital veterinário 24h</small></span>
+    <svg class="logo" viewBox="0 0 245 84" aria-hidden="true" focusable="false"><use href="#vm-logo"/></svg>
   </a>
-  <nav aria-label="Capítulos principais"><a href="#hospital">O hospital</a><a href="#especialidades">Especialidades</a><a href="#estrutura">Estrutura</a><a href="#equipe">Equipe</a><a href="#chegar">Como chegar</a></nav>
+  <nav aria-label="Principal"><a href="#hospital">O hospital</a><a href="#especialidades">Especialidades</a><a href="#plantao">Plantão</a><a href="#equipe">Equipe</a><a href="#chegar">Como chegar</a></nav>
   <div class="acoes">
-    <a class="bt bt-coral" href="#agenda">Agendar <svg class="seta" viewBox="0 0 26 12"><path d="M1 6h23M19 1l5 5-5 5"/></svg></a>
-    <a class="redondo zap-topo" href="https://wa.me/5527995021742?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Vet%20Medical." aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.4-.3Z"/></svg></a>
-    <button class="redondo" id="modo" aria-pressed="false" aria-label="Mudar para o modo claro"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
-    <button class="redondo" id="abre-menu" aria-expanded="false" aria-controls="menu" aria-label="Abrir o menu"><svg viewBox="0 0 24 24"><path d="M4 9h16M4 15h10"/></svg></button>
+    <a class="placa p" href="#agendar"><span class="chapa"></span><span class="argola" aria-hidden="true"></span><span class="txt">Agendar</span></a>
+    <button class="icone" id="tema" type="button">
+      <svg class="sol-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="lua-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="icone" id="menu-bt" type="button" aria-label="Abrir o menu" aria-expanded="false" aria-controls="menu-cel"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M4 8h16"/><path class="m2" d="M4 16h11"/></svg></button>
   </div>
-  <canvas class="monitor" id="monitor" aria-hidden="true"></canvas>
+  <nav class="menu-cel" id="menu-cel" aria-label="Menu" hidden>
+    <a href="#hospital">O hospital</a><a href="#especialidades">Especialidades</a><a href="#plantao">Plantão</a><a href="#fases">Fases da vida</a><a href="#equipe">Equipe e avaliações</a><a href="#agendar">Agendar</a><a href="#chegar">Como chegar</a>
+  </nav>
 </header>
 
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
-  <button class="redondo fechar" id="fecha-menu" aria-label="Fechar o menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <ol>
-    <li><a href="#inicio"><small>I</small>A noite inteira</a></li>
-    <li><a href="#hospital"><small>II</small>O hospital</a></li>
-    <li><a href="#vozes"><small>III</small>Avaliações</a></li>
-    <li><a href="#especialidades"><small>IV</small>Especialidades</a></li>
-    <li><a href="#onde-doi"><small>V</small>Onde dói</a></li>
-    <li><a href="#estrutura"><small>VI</small>Estrutura</a></li>
-    <li><a href="#plantao"><small>VII</small>Plantão 24h</a></li>
-    <li><a href="#equipe"><small>VIII</small>Equipe</a></li>
-    <li><a href="#fases"><small>IX</small>Fases da vida</a></li>
-    <li><a href="#agenda"><small>X</small>Agendar</a></li>
-    <li><a href="#chegar"><small>XI</small>Como chegar</a></li>
-    <li><a href="#perguntas"><small>XII</small>Perguntas</a></li>
-  </ol>
-  <div class="lado">
-    <p class="agora vivo"><i aria-hidden="true"></i><span data-agora>Plantão aberto agora</span></p>
-    <a class="bt bt-coral" href="https://wa.me/5527995021742?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20o%20plant%C3%A3o%20da%20Vet%20Medical.">WhatsApp do plantão <svg class="seta" viewBox="0 0 26 12"><path d="M1 6h23M19 1l5 5-5 5"/></svg></a>
-    <p class="nota">Av. Saturnino de Brito, 1310 · Santa Helena · Vitória (ES)</p>
-  </div>
-</div>
-
-<main id="conteudo">
-<!-- I · palco -->
+<main>
+<!-- 1 · ABERTURA -->
 <section class="palco" id="inicio" data-esp="cao" aria-label="Abertura">
-  <div class="palco-in" id="palco-in">
-    <div class="gigante" aria-hidden="true">24<span>h</span></div>
-    <canvas class="luz" id="luz" aria-hidden="true"></canvas>
-    <div class="pet" data-cur="foto">
-      <img class="cao" src="img/cao.webp" width="1800" height="2250" alt="Cão de pelo caramelo e peito branco olhando para a frente, iluminado no escuro" fetchpriority="high">
-      <img class="gato" src="img/gato.webp" width="1800" height="2250" alt="Gato de pelo laranja e peito branco olhando para a frente, iluminado no escuro" loading="lazy">
+  <div class="ceu" aria-hidden="true"><b class="dia"></b><b class="noite"></b></div>
+  <div class="sol" aria-hidden="true"></div>
+  <div class="letreiro" aria-hidden="true">24<small>h</small></div>
+  <div class="pet">
+    <div class="aura" aria-hidden="true"></div>
+    <span class="sombra" aria-hidden="true"></span>
+    <img class="cao" src="img/cao.webp" width="1800" height="2250" alt="Cão de pelo caramelo e peito branco olhando para a frente" fetchpriority="high">
+    <img class="gato" src="img/gato.webp" width="1800" height="2250" alt="Gato de pelo laranja e peito branco olhando para a frente">
+    <span class="luz-pet cao" aria-hidden="true"></span><span class="luz-pet gato" aria-hidden="true"></span>
+  </div>
+  <div class="faixa" aria-hidden="true"></div>
+  <div class="texto">
+    <h1 class="tit"><span class="frase-noite"><span class="l">A noite inteira,</span> <span class="l">de olho neles.</span></span><span class="frase-dia"><span class="l">O dia inteiro,</span> <span class="l">de olho neles.</span></span></h1>
+    <p class="lead">Hospital veterinário em Santa Helena, Vitória, que não fecha. Plantão, internação, centro cirúrgico e especialistas para cães e gatos.</p>
+    <div class="bts">
+      <a class="placa" href="#agendar"><span class="chapa"></span><span class="argola" aria-hidden="true"></span><span class="txt">Agendar consulta</span></a>
+      <a class="emerg" href="https://wa.me/5527995021742?text=Ol%C3%A1!%20%C3%89%20uma%20emerg%C3%AAncia.%20Estou%20indo%20para%20o%20plant%C3%A3o%20com%20meu%20pet." target="_blank" rel="noopener"><span class="sinal" aria-hidden="true">!</span><span class="rot">Emergência agora<small>(27) 99502-1742</small></span></a>
     </div>
-    <div class="veu"></div><div class="grao"></div>
-    <div class="texto">
-      <p class="vivo"><i aria-hidden="true"></i><span data-agora>Plantão aberto agora · Vitória</span></p>
-      <h1>A noite inteira, <em>de olho</em> neles.</h1>
-      <p class="lead">Hospital veterinário 24 horas em Santa Helena, Vitória. Plantão, internação, centro cirúrgico e 11 especialidades para cães e gatos.</p>
-      <div class="bts"><a class="bt bt-coral" href="#agenda">Agendar consulta <svg class="seta" viewBox="0 0 26 12"><path d="M1 6h23M19 1l5 5-5 5"/></svg></a><a class="bt bt-linha" href="https://wa.me/5527995021742?text=Ol%C3%A1!%20%C3%89%20uma%20emerg%C3%AAncia.%20Estou%20indo%20para%20o%20plant%C3%A3o%20com%20meu%20pet.">Emergência agora</a></div>
+  </div>
+  <div class="base">
+    <div class="fatos">
+      <span class="vivo"><i aria-hidden="true"></i>Plantão aberto agora</span>
+      <span><b>4,6</b>735 avaliações</span><span><b>11</b>especialidades</span>
     </div>
-    <div class="base">
-      <div class="fatos"><span><b>24 h</b>todos os dias</span><span><b>4,6</b>735 avaliações</span><span><b>11</b>especialidades</span></div>
-      <div class="troca" role="group" aria-label="Ver cão ou gato"><button aria-pressed="true" data-e="cao">Cão</button><button aria-pressed="false" data-e="gato">Gato</button></div>
-      <span class="capn" aria-hidden="true"><b>I</b> / XII</span>
+    <div class="silhuetas" role="group" aria-label="Ver cão ou gato" data-seletor="#inicio">
+      <button class="sil" type="button" data-e="cao" aria-pressed="true"><i aria-hidden="true"></i><span>Cão</span></button>
+      <button class="sil" type="button" data-e="gato" aria-pressed="false"><i aria-hidden="true"></i><span>Gato</span></button>
     </div>
   </div>
 </section>
 
-<!-- II · o hospital -->
-<section class="cap m-papel" id="hospital" aria-labelledby="hospital-tit">
-  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V30C240 6 480 0 720 0s480 6 720 30v18Z" fill="currentColor"/></svg></span>
-  <div class="dentro">
-    <p class="rot rv">II · o hospital</p>
-    <h2 class="tit rv" id="hospital-tit">Um hospital que <em>não fecha</em> a porta.</h2>
-    <p class="lead rv">Na Av. Saturnino de Brito, em Santa Helena, o plantão recebe quem chega a qualquer hora, a internação acompanha quem precisa ficar e o centro cirúrgico fica de prontidão. As consultas com especialista acontecem com hora marcada, no mesmo prédio, para o cuidado seguir de um andar ao outro sem o tutor precisar recomeçar a história.</p>
-    <div class="hosp" style="margin-top:56px">
-      <figure class="foto acende" data-cur="foto"><img src="img/placa.webp" width="1500" height="620" alt="A placa verde da Vet Medical, com a pata coral, na fachada da Av. Saturnino de Brito" loading="lazy"><figcaption>Av. Saturnino de Brito, 1310 · Santa Helena · a placa verde com a pata coral</figcaption></figure>
-      <div class="relogio rv">
-        <p class="rot" style="margin-bottom:10px">o que funciona</p>
-        <p class="hora" id="rel-hora">agora</p>
-        <div class="quando" role="group" aria-label="Escolha a hora">
-          <button class="pilula" aria-pressed="true" data-q="agora">Agora</button><button class="pilula" aria-pressed="false" data-q="3">Às 3h</button><button class="pilula" aria-pressed="false" data-q="15">Às 15h</button><button class="pilula" aria-pressed="false" data-q="domingo">Domingo</button>
+<!-- 2 · O HOSPITAL E A ESTRUTURA -->
+<section class="sx pal-b hs" id="hospital" aria-labelledby="hs-tit">
+  <p class="hs-pre">Cinco salas, cada uma pensada para uma hora do dia do seu pet.</p>
+  <h2 class="tit" id="hs-tit">Por dentro, uma sala para cada hora.</h2>
+  <div class="salas" id="salas">
+    <div class="sala aberta" style="--r: .8">
+      <button type="button" class="sala-bt" aria-expanded="true" aria-controls="sala-1"><span class="sala-nome">Internação</span></button>
+      <div class="sala-corpo" id="sala-1">
+        <picture><source type="image/avif" srcset="img/internacao-720.avif 720w, img/internacao-1080.avif 1080w, img/internacao-1440.avif 1440w, img/internacao-1800.avif 1800w" sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 1000px) 45vw, 1000px"><img src="img/internacao-1080.webp" srcset="img/internacao-720.webp 720w, img/internacao-1080.webp 1080w, img/internacao-1440.webp 1440w, img/internacao-1800.webp 1800w" sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 1000px) 45vw, 1000px" width="1200" height="1500" alt="Gato internado na baia da Vet Medical, com curativo na pata" loading="lazy"></picture>
+        <div class="sala-txt"><h3>Internação</h3><p>Para quem precisa ficar: acompanhamento dia e noite, medicação no horário e notícias para o tutor.</p><span class="real">Foto da clínica</span></div>
+      </div>
+    </div>
+    <div class="sala" style="--r: .667">
+      <button type="button" class="sala-bt" aria-expanded="false" aria-controls="sala-2"><span class="sala-nome">Consultório</span></button>
+      <div class="sala-corpo" id="sala-2">
+        <picture><source type="image/avif" srcset="img/consultorio-720.avif 720w, img/consultorio-1080.avif 1080w, img/consultorio-1375.avif 1375w" sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 1000px) 45vw, 1000px"><img src="img/consultorio-1080.webp" srcset="img/consultorio-720.webp 720w, img/consultorio-1080.webp 1080w, img/consultorio-1375.webp 1375w" sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 1000px) 45vw, 1000px" width="1000" height="1500" alt="Shih-tzu na mesa de inox do consultório" loading="lazy"></picture>
+        <div class="sala-txt"><h3>Consultório</h3><p>Onde o veterinário examina, explica e combina com você o cuidado.</p><span class="real">Foto da clínica</span></div>
+      </div>
+    </div>
+    <div class="sala" style="--r: .8">
+      <button type="button" class="sala-bt" aria-expanded="false" aria-controls="sala-3"><span class="sala-nome">Recepção</span></button>
+      <div class="sala-corpo" id="sala-3">
+        <picture><source media="(max-width: 1000px)" type="image/avif" srcset="img/recepcao-h-720.avif 720w, img/recepcao-h-1080.avif 1080w, img/recepcao-h-1440.avif 1440w" sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 1000px) 45vw, 1000px"><source media="(max-width: 1000px)" type="image/webp" srcset="img/recepcao-h-720.webp 720w, img/recepcao-h-1080.webp 1080w, img/recepcao-h-1440.webp 1440w" sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 1000px) 45vw, 1000px"><source type="image/avif" srcset="img/recepcao-v-720.avif 720w, img/recepcao-v-1080.avif 1080w, img/recepcao-v-1300.avif 1300w" sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 1000px) 45vw, 1000px"><img src="img/recepcao-v-1080.webp" srcset="img/recepcao-v-720.webp 720w, img/recepcao-v-1080.webp 1080w, img/recepcao-v-1300.webp 1300w" sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 1000px) 45vw, 1000px" width="1200" height="1500" alt="Recepção da Vet Medical, com cadeiras, balança e o quadro de um westie na parede" loading="lazy"></picture>
+        <div class="sala-txt"><h3>Recepção</h3><p>Onde tudo começa, de dia ou de madrugada.</p><span class="real">Foto da clínica</span></div>
+      </div>
+    </div>
+    <div class="sala" style="--r: .8">
+      <button type="button" class="sala-bt" aria-expanded="false" aria-controls="sala-4"><span class="sala-nome">Centro cirúrgico</span></button>
+      <div class="sala-corpo" id="sala-4">
+        <img src="img/cirurgico.webp" width="1200" height="1500" alt="Mãos de luvas cuidando de um pet sob a luz do centro cirúrgico" loading="lazy">
+        <div class="sala-txt"><h3>Centro cirúrgico</h3><p>Cirurgias com anestesista e monitorização durante todo o procedimento.</p><span class="exemplo">EXEMPLO — SUBSTITUIR</span></div>
+      </div>
+    </div>
+    <div class="sala" style="--r: .8">
+      <button type="button" class="sala-bt" aria-expanded="false" aria-controls="sala-5"><span class="sala-nome">Laboratório</span></button>
+      <div class="sala-corpo" id="sala-5">
+        <img src="img/laboratorio.webp" width="1200" height="1500" alt="Microscópio de laboratório" loading="lazy">
+        <div class="sala-txt"><h3>Laboratório</h3><p>Análises de rotina e de urgência que ajudam a equipe a decidir mais rápido.</p><span class="exemplo">EXEMPLO — SUBSTITUIR</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · ESPECIALIDADES E ONDE DÓI -->
+<section class="s7" id="especialidades" data-esp="cao" aria-labelledby="s7-tit">
+  <div class="s7-grade">
+    <div class="s7-cab">
+      <h2 class="tit" id="s7-tit">Onde dói, e quem cuida.</h2>
+      <p class="lead">Passe pelos nomes e veja onde cada especialidade cuida. Ou toque no corpo dele, onde está o incômodo.</p>
+    </div>
+    <div class="s7-lista">
+      <ul class="esp-lista" id="esp-lista" aria-label="As especialidades"></ul>
+    </div>
+    <div class="cena" id="cena">
+      <div class="cena-topo">
+        <p id="cena-dica">Toque no corpo para ver quem cuida</p>
+        <div class="silhuetas" role="group" aria-label="Ver cão ou gato" data-seletor="#especialidades">
+          <button class="sil" type="button" data-e="cao" aria-pressed="true"><i aria-hidden="true"></i><span>Cão</span></button>
+          <button class="sil" type="button" data-e="gato" aria-pressed="false"><i aria-hidden="true"></i><span>Gato</span></button>
         </div>
-        <ul id="rel-lista">
-          <li class="aberto"><span>Plantão de emergência</span><span>aberto</span></li>
-          <li class="aberto"><span>Internação</span><span>acompanhando</span></li>
-          <li class="aberto"><span>Centro cirúrgico</span><span>de prontidão</span></li>
-          <li><span>Consultas com especialista</span><span>com hora marcada</span></li>
+      </div>
+      <div class="corpo clicavel" id="corpo">
+        <div class="luzes" aria-hidden="true">
+          <div class="aro-fixo"><b><i></i></b></div>
+          <div class="aro" id="aro"><b class="fino"><i></i></b><b class="largo"><i></i></b></div>
+        </div>
+        <img class="f-cao" src="img/s7-cao.webp" width="1440" height="1945" alt="Labrador chocolate sentado, olhando para cima" loading="lazy">
+        <img class="f-gato" src="img/s7-gato.webp" width="1440" height="1945" alt="Gato rajado sentado, olhando para o lado" loading="lazy">
+      </div>
+      <div class="painel" id="painel" role="region" aria-live="polite" tabindex="-1"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · PLANTÃO -->
+<section class="sx pal-d pl" id="plantao" aria-labelledby="pl-tit">
+  <div class="pl-texto">
+    <h2 class="tit" id="pl-tit">Às 3 da manhã, o mesmo cuidado das 3 da tarde.</h2>
+    <ol class="passos">
+      <li>Chegue direto ou avise no WhatsApp que está a caminho.</li>
+      <li>Um veterinário de plantão avalia a urgência assim que vocês entram.</li>
+      <li>Se precisar ficar, a internação acompanha dia e noite, e você recebe notícias.</li>
+    </ol>
+  </div>
+  <figure class="pl-foto"><img src="img/plantao.webp" width="2600" height="1857" alt="Beagle descansando a cabeça numa almofada escura" loading="lazy"></figure>
+  <div class="regua">
+    <label for="hora" class="regua-rot">A que horas você pensa em vir?</label>
+    <output class="hora-v" id="hora-v" for="hora">03:00</output>
+    <input type="range" id="hora" min="0" max="23" step="1" value="3" aria-valuetext="3 da manhã">
+    <div class="marcas" aria-hidden="true"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div>
+    <p class="hora-resp" id="hora-resp" aria-live="polite"></p>
+    <a class="emerg" href="https://wa.me/5527995021742?text=Ol%C3%A1!%20Estou%20a%20caminho%20do%20plant%C3%A3o%20com%20meu%20pet." target="_blank" rel="noopener"><span class="sinal" aria-hidden="true">!</span><span class="rot">Avisar que estou a caminho<small>(27) 99502-1742</small></span></a>
+  </div>
+</section>
+
+<!-- 5 · FASES DA VIDA -->
+<section class="sx pal-b fs" id="fases" aria-labelledby="fs-tit">
+  <h2 class="tit" id="fs-tit">Cada idade pede um cuidado.</h2>
+  <div class="fs-grade">
+    <figure class="fs-foto" id="fs-foto" data-esp="cao"><img class="fs-cao" src="img/fases-cao.webp" width="1200" height="1500" alt="Cão de pelo preto e olhos cor de âmbar, de frente, bem de perto" loading="lazy"><img class="fs-gato" src="img/fases.webp" width="1200" height="1500" alt="Gato ruivo de pelo longo deitado, de olhos semicerrados" loading="lazy" aria-hidden="true"></figure>
+    <div class="fs-frase">
+      <div class="frase">
+        <span class="fr-l"><span class="fr-t">Meu pet é</span>
+        <div class="silhuetas" role="group" aria-label="Cão ou gato" id="fs-esp">
+          <button class="sil" type="button" data-e="cao" aria-pressed="true"><i aria-hidden="true"></i><span>Cão</span></button>
+          <button class="sil" type="button" data-e="gato" aria-pressed="false"><i aria-hidden="true"></i><span>Gato</span></button>
+        </div><span class="fr-t fr-virg">,</span></span>
+        <span class="fr-l"><span class="fr-t">se chama</span>
+        <label class="campo"><span class="so-leitor">Nome do pet</span><input type="text" id="fs-nome" autocomplete="off" placeholder="nome dele" maxlength="24"></label></span>
+        <span class="fr-l"><span class="fr-t">e tem</span></span>
+      </div>
+      <ul class="linhas" role="radiogroup" aria-label="Idade">
+        <li><label class="linha-op"><input type="radio" name="fs-idade" value="filhote" checked><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>até 1 ano</label></li>
+        <li><label class="linha-op"><input type="radio" name="fs-idade" value="adulto"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span id="fs-adulto">de 1 a 7 anos</span></label></li>
+        <li><label class="linha-op"><input type="radio" name="fs-idade" value="maduro"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span id="fs-maduro">8 anos ou mais</span></label></li>
+      </ul>
+    </div>
+    <div class="fs-ficha" aria-live="polite">
+      <p class="fs-lead" id="fs-lead"></p>
+      <ul class="ficha" id="fs-ficha"></ul>
+      <a class="placa" id="fs-placa" href="#" target="_blank" rel="noopener"><span class="chapa"></span><span class="argola" aria-hidden="true"></span><span class="txt">Agendar o cuidado desta fase</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · EQUIPE E AVALIAÇÕES -->
+<section class="sx eq" id="equipe" aria-labelledby="eq-tit">
+  <div class="eq-cab">
+    <h2 class="tit" id="eq-tit">Quem fica acordado por ele.</h2>
+    <p class="lead">Plantonistas, especialistas, anestesia e enfermagem: a mesma equipe de dia e de madrugada.</p>
+  </div>
+  <div class="eq-grade">
+    <figure class="foto eq-f1"><img src="img/equipe-1.webp" width="1200" height="1500" alt="Mãos segurando com cuidado um filhote de gato branco" loading="lazy"><span class="exemplo">EXEMPLO — SUBSTITUIR</span></figure>
+    <div class="vozes" aria-roledescription="carrossel" aria-label="Avaliações no Google">
+      <div class="vozes-lista" id="vozes" aria-live="polite">
+        <blockquote class="voz on"><p>Fui muito bem recebida e senti bastante confiança no atendimento ao meu pet. Ambiente organizado, profissionais dedicados e atendimento rápido. Recomendo muito!</p><cite>Avaliação no Google · 5 estrelas</cite></blockquote>
+        <blockquote class="voz"><p>Superprofissionais, prestativos e acolhedores. Meu pet foi muito bem atendido e acolhido pela equipe.</p><cite>Avaliação no Google · 5 estrelas</cite></blockquote>
+        <blockquote class="voz"><p>Atendimento completo, com profissionais excelentes e com conhecimento técnico, além do cuidado e carinho.</p><cite>Avaliação no Google · 5 estrelas</cite></blockquote>
+        <blockquote class="voz"><p>Atendimento excelente da clínica e de todos os profissionais que trabalham lá! Confio de olhos fechados e indico muito! Veterinários capacitados, cordiais, atenciosos e carinhosos com nossos pets.</p><cite>Avaliação no Google · 5 estrelas</cite></blockquote>
+        <blockquote class="voz"><p>Somos clientes há anos, e sinto muita segurança em deixar meus bichinhos aos cuidados da […] e sua equipe maravilhosa. A nova clínica está linda e acolhedora.</p><cite>Avaliação no Google · 5 estrelas</cite></blockquote>
+        <blockquote class="voz"><p>Faço o acompanhamento da minha cachorrinha nesta clínica há bastante tempo. Os profissionais são muito comprometidos e atenciosos com ela. Me sinto segura com o tratamento que ela recebe e recomendo também para casos de emergência!</p><cite>Avaliação no Google · 5 estrelas</cite></blockquote>
+        <blockquote class="voz"><p>O atendimento da recepção aos veterinários é excelente. A […] é veterinária das gatinhas que já tive há 30 anos. Sou muito grata a ela e à sua equipe por todo o cuidado, atenção e carinho.</p><cite>Avaliação no Google · 5 estrelas</cite></blockquote>
+        <blockquote class="voz"><p>Atendimento super especial pela […]! Cuida sempre muito bem do meu cachorrinho, atenciosa e amorosa. O ambiente da clínica também é ótimo.</p><cite>Avaliação no Google · 5 estrelas</cite></blockquote>
+      </div>
+      <div class="vozes-ctrl">
+        <button type="button" class="bt-txt" id="voz-ant">Anterior</button>
+        <span class="contador" id="voz-cont">1 de 8</span>
+        <button type="button" class="bt-txt" id="voz-prox">Próxima</button>
+        <a class="link" href="https://www.google.com/maps/place/?q=place_id:ChIJp7YMPuwXuAARizw20ROFSWw" target="_blank" rel="noopener">Ler todas no Google</a>
+      </div>
+    </div>
+    <figure class="foto eq-f2"><img src="img/equipe-2.webp" width="1200" height="1500" alt="Mãos de luva segurando um filhote de poodle" loading="lazy"><span class="exemplo">EXEMPLO — SUBSTITUIR</span></figure>
+  </div>
+  <dl class="frentes">
+    <div><dt>Plantonistas</dt><dd>Recebem quem chega sem hora marcada, avaliam a urgência e começam o cuidado, de dia ou de madrugada.</dd></div>
+    <div><dt>Especialistas</dt><dd>Do coração à pele, com consulta marcada e retorno acompanhado.</dd></div>
+    <div><dt>Anestesia</dt><dd>Avaliação antes de cada procedimento e acompanhamento do começo ao fim.</dd></div>
+    <div><dt>Enfermagem e internação</dt><dd>Quem fica ao lado do pet internado: medicação, alimentação e conforto no horário.</dd></div>
+  </dl>
+</section>
+
+<!-- 7 · AGENDAR -->
+<section class="sx pal-c ag" id="agendar" aria-labelledby="ag-tit">
+  <h2 class="tit" id="ag-tit">Escolha o cuidado, o dia e a hora.</h2>
+  <div class="ag-grade">
+    <figure class="ag-foto"><img src="img/agenda.webp" width="1500" height="1000" alt="Pata de um cão apoiada nas mãos do tutor" loading="lazy"></figure>
+    <form class="ag-form" id="ag-form" novalidate>
+      <ol class="ag-passos" aria-label="Etapas">
+        <li aria-current="step">Cuidado</li><li>Dia e hora</li><li>Seu pet</li><li>Confirmar</li>
+      </ol>
+      <fieldset class="ag-et" data-et="0">
+        <legend>Qual cuidado?</legend>
+        <ul class="linhas">
+          <li><label class="linha-op"><input type="radio" name="ag-cuid" value="Consulta clínica" checked><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Consulta clínica</label></li>
+          <li><label class="linha-op"><input type="radio" name="ag-cuid" value="Vacinas"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Vacinas</label></li>
+          <li><label class="linha-op"><input type="radio" name="ag-cuid" value="Retorno"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Retorno</label></li>
+          <li><label class="linha-op"><input type="radio" name="ag-cuid" value="especialista"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Especialista</label></li>
         </ul>
-      </div>
-    </div>
-    <div class="numeros">
-      <p class="rv"><b>24 h</b><span>de portas abertas, inclusive domingos e feriados</span></p>
-      <p class="rv"><b>4,6</b><span>de nota no Google, em 735 avaliações</span></p>
-      <p class="rv"><b>11</b><span>especialidades para cães e gatos</span></p>
-      <p class="rv"><b>1</b><span>endereço em Santa Helena, com estacionamento em frente</span></p>
-    </div>
-  </div>
-</section>
-
-<!-- IX · vozes -->
-<section class="cap m-noite vozes" id="vozes" aria-labelledby="vozes-tit">
-  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V30C240 6 480 0 720 0s480 6 720 30v18Z" fill="currentColor"/></svg></span>
-  <div class="dentro">
-    <div class="cab"><div><p class="rot rv">III · avaliações no Google</p><h2 class="tit m rv" id="vozes-tit">O que os tutores <em>escrevem</em>.</h2></div><div class="nota-google rv"><b>4,6</b><span class="nota">735 avaliações<br>no Google</span></div></div>
-    <div class="palco-voz" id="vozes-lista" aria-live="polite">
-      <blockquote class="voz on">Fui muito bem recebida e senti bastante confiança no atendimento ao meu pet. Ambiente organizado, profissionais dedicados e atendimento rápido. Recomendo muito!<cite>Avaliação no Google · 5 estrelas</cite></blockquote>
-      <blockquote class="voz">Superprofissionais, prestativos e acolhedores. Meu pet foi muito bem atendido e acolhido pela equipe.<cite>Avaliação no Google · 5 estrelas</cite></blockquote>
-      <blockquote class="voz">atendimento completo, com profissionais excelentes e com conhecimento técnico, além do cuidado e carinho.<cite>Avaliação no Google · 5 estrelas</cite></blockquote>
-      <blockquote class="voz">Atendimento excelente da clínica e de todos os profissionais que trabalham lá! Confio de olhos fechados e indico muito!!! Veterinários capacitados, cordiais, atenciosos e carinhosos com nossos pets.<cite>Avaliação no Google · 5 estrelas</cite></blockquote>
-      <blockquote class="voz">Somos clientes há anos, e sinto muita segurança em deixar meus bichinhos aos cuidados da […] e sua equipe maravilhosa. A nova clínica está linda e acolhedora.<cite>Avaliação no Google · 5 estrelas</cite></blockquote>
-      <blockquote class="voz">Faço o acompanhamento da minha cachorrinha nesta clínica há bastante tempo. Os profissionais são muito comprometidos e atenciosos com ela. Me sinto segura com o tratamento que ela recebe e recomendo também para casos de emergência!<cite>Avaliação no Google · 5 estrelas</cite></blockquote>
-      <blockquote class="voz">O atendimento da recepção aos veterinários é excelente. A […] é veterinária das gatinhas que já tive há 30 anos. Sou muito grata à ela e à sua equipe por todo o cuidado, atenção e carinho com todas as gatinhas que já tive e as que tenho atualmente.<cite>Avaliação no Google · 5 estrelas</cite></blockquote>
-      <blockquote class="voz">Atendimento super especial pela […]! Cuida sempre muito bem do meu cachorrinho, atenciosa e amorosa. O ambiente da clinica também é ótimo.<cite>Avaliação no Google · 5 estrelas</cite></blockquote>
-    </div>
-    <div class="ctrl rv"><span class="contador" id="voz-cont"><b>01</b> / 08</span><button class="redondo" id="voz-ant" aria-label="Avaliação anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="redondo" id="voz-prox" aria-label="Próxima avaliação"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><a class="bt bt-linha" href="https://www.google.com/maps/place/?q=place_id:ChIJp7YMPuwXuAARizw20ROFSWw" style="margin-left:10px">Ler no Google</a></div>
-    <p class="nota" style="margin-top:18px">Ao pé da letra, sem o nome de quem escreveu. Nomes de profissionais aparecem como […].</p>
-  </div>
-</section>
-
-<!-- III · especialidades -->
-<section class="cap m-salvia" id="especialidades" aria-labelledby="esp-tit">
-  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V18C300 40 600 46 900 30S1300 0 1440 8v40Z" fill="currentColor"/></svg></span>
-  <div class="dentro">
-    <div class="cab">
-      <div><p class="rot rv">IV · especialidades</p><h2 class="tit rv" id="esp-tit">Onze olhares, <em>um</em> bicho.</h2></div>
-      <div class="ctrl rv"><span class="contador" id="esp-cont" aria-live="polite"><b>01</b> / 11</span><button class="redondo" id="esp-ant" aria-label="Especialidade anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="redondo" id="esp-prox" aria-label="Próxima especialidade"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    </div>
-    <p class="lead rv">Do coração à pele, do olho às articulações: cada especialidade tem o seu painel, com o que cuida, os sinais que merecem uma consulta e o atalho para agendar. Filtre por cão ou gato, arraste o trilho ou use as setas.</p>
-    <div class="filtros rv" role="group" aria-label="Filtrar especialidades"><button class="pilula" aria-pressed="true" data-f="todos">Todas</button><button class="pilula" aria-pressed="false" data-f="cao">Para cães</button><button class="pilula" aria-pressed="false" data-f="gato">Para gatos</button></div>
-    <div class="trilho" id="esp-trilho" data-cur="arraste" tabindex="0" aria-label="Especialidades, role para o lado"></div>
-  </div>
-</section>
-<dialog class="painel" id="painel" aria-labelledby="painel-tit"><div class="grade"><img id="painel-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt=""><div class="corpo" id="painel-corpo"></div></div><div class="painel-nav"><button class="redondo" id="painel-ant" aria-label="Especialidade anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="painel-cont" aria-live="polite">01 / 11</span><button class="redondo" id="painel-prox" aria-label="Próxima especialidade"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="redondo fechar" id="painel-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
-
-<!-- IV · onde dói -->
-<section class="cap m-noite" id="onde-doi" aria-labelledby="doi-tit">
-  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V24C360 0 1080 0 1440 24v24Z" fill="currentColor"/></svg></span>
-  <div class="dentro doi">
-    <div>
-      <p class="rot rv">V · onde dói</p>
-      <h2 class="tit m rv" id="doi-tit">Mostre <em>onde</em> dói.</h2>
-      <p class="lead rv">Toque no corpo <span id="doi-dele">dele</span>, em quantos lugares precisar. Em poucas perguntas, a gente monta um prontuário de chegada para você levar ou mandar ao plantão.</p>
-      <div class="pront rv" id="pront" data-cur="nativo" role="region" aria-labelledby="pront-tit">
-        <div class="pront-cab">
-          <p class="pront-rot" id="pront-tit">prontuário de chegada <b>· nada é guardado</b></p>
-          <button class="bt-emerg" id="pront-emerg" type="button" aria-haspopup="dialog" aria-controls="emerg"><i aria-hidden="true">!</i><span>É emergência?</span></button>
-          <button class="redondo pront-fecha" id="pront-fecha" type="button" aria-label="Fechar o prontuário (as respostas ficam)" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <div class="ag-esp" id="ag-esp" hidden>
+          <label for="ag-esp-sel">Qual especialidade?</label>
+          <select id="ag-esp-sel"></select>
         </div>
-        <div class="pront-mini" id="pront-mini" aria-hidden="true"></div>
-        <div class="pront-prog" id="pront-prog" aria-hidden="true"></div>
-        <p class="so-leitor" id="pront-vivo" aria-live="polite" aria-atomic="true"></p>
-        <div class="pront-passo" id="pront-passo"></div>
+      </fieldset>
+      <fieldset class="ag-et" data-et="1" hidden>
+        <legend>Quando fica bom?</legend>
+        <ul class="linhas duas">
+          <li><label class="linha-op"><input type="radio" name="ag-dia" value="hoje" checked><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Hoje</label></li>
+          <li><label class="linha-op"><input type="radio" name="ag-dia" value="amanhã"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Amanhã</label></li>
+          <li><label class="linha-op"><input type="radio" name="ag-dia" value="nesta semana"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Nesta semana</label></li>
+          <li><label class="linha-op"><input type="radio" name="ag-dia" value="na próxima semana"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Na próxima semana</label></li>
+        </ul>
+        <ul class="linhas tres" aria-label="Período">
+          <li><label class="linha-op"><input type="radio" name="ag-per" value="de manhã" checked><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Manhã</label></li>
+          <li><label class="linha-op"><input type="radio" name="ag-per" value="à tarde"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Tarde</label></li>
+          <li><label class="linha-op"><input type="radio" name="ag-per" value="à noite"><span class="mk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Noite</label></li>
+        </ul>
+      </fieldset>
+      <fieldset class="ag-et" data-et="2" hidden>
+        <legend>Sobre ele</legend>
+        <div class="silhuetas" role="group" aria-label="Cão ou gato" id="ag-sil">
+          <button class="sil" type="button" data-e="cao" aria-pressed="true"><i aria-hidden="true"></i><span>Cão</span></button>
+          <button class="sil" type="button" data-e="gato" aria-pressed="false"><i aria-hidden="true"></i><span>Gato</span></button>
+        </div>
+        <div class="campos">
+          <label class="campo-b"><span>Nome do pet</span><input type="text" id="ag-pet" autocomplete="off" maxlength="30"></label>
+          <label class="campo-b"><span>Idade</span><input type="text" id="ag-idade" autocomplete="off" maxlength="20"></label>
+          <label class="campo-b"><span>Seu nome</span><input type="text" id="ag-tutor" autocomplete="name" maxlength="40"></label>
+        </div>
+      </fieldset>
+      <fieldset class="ag-et" data-et="3" hidden>
+        <legend>Confira e envie</legend>
+        <ul class="resumo" id="ag-resumo"></ul>
+        <a class="placa" id="ag-placa" href="#" target="_blank" rel="noopener"><span class="chapa"></span><span class="argola" aria-hidden="true"></span><span class="txt">Agendar pelo WhatsApp</span></a>
+        <p class="ag-nota">A recepção responde e confirma o horário.</p>
+      </fieldset>
+      <div class="ag-nav">
+        <button type="button" class="bt-contorno" id="ag-volta" hidden>Voltar</button>
+        <button type="button" class="bt-contorno cheio" id="ag-segue">Continuar</button>
       </div>
-    </div>
-    <div class="foto rv" data-cur="toque" id="doi-foto" data-esp="cao">
-      <img class="f-cao" src="img/onde-doi.webp" width="1440" height="1945" alt="Labrador marrom sentado, olhando para cima, iluminado no escuro" loading="lazy">
-      <img class="f-gato" src="img/onde-doi-gato.webp" width="1440" height="1945" alt="Gato rajado sentado, olhando para cima, iluminado no escuro" loading="lazy" aria-hidden="true">
-      <!-- cada ponto tem a posição no cão (--cx/--cy) e no gato (--gx/--gy), em % da FOTO: a camada .doi-mapa tem a proporção da foto e acompanha o corte (object-fit: cover) -->
-      <div class="doi-mapa">
-      <button class="ponto" data-r="olhos" style="--cx:54.3%;--cy:21.3%;--gx:40.3%;--gy:21.1%" aria-pressed="false"><i></i><b>Olhos</b></button>
-      <button class="ponto" data-r="ouvidos" style="--cx:45%;--cy:26%;--gx:52.8%;--gy:12.3%" aria-pressed="false"><i></i><b>Ouvidos</b></button>
-      <button class="ponto" data-r="boca" style="--cx:66%;--cy:28.6%;--gx:30.4%;--gy:29.2%" aria-pressed="false"><i></i><b>Boca e dentes</b></button>
-      <button class="ponto" data-r="respiracao" style="--cx:66%;--cy:47%;--gx:50%;--gy:47%" aria-pressed="false"><i></i><b>Respiração</b></button>
-      <button class="ponto" data-r="pele" style="--cx:33%;--cy:57%;--gx:66%;--gy:60%" aria-pressed="false"><i></i><b>Pele e pelo</b></button>
-      <button class="ponto" data-r="barriga" style="--cx:47.5%;--cy:66%;--gx:52%;--gy:66%" aria-pressed="false"><i></i><b>Barriga</b></button>
-      <button class="ponto" data-r="patas" style="--cx:58.8%;--cy:89%;--gx:49%;--gy:90%" aria-pressed="false"><i></i><b>Patas</b></button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<dialog class="emerg" id="emerg" aria-labelledby="emerg-tit" data-cur="nativo"><p class="pront-rot">sinais de alerta</p><h3 id="emerg-tit">Ele tem algum destes sinais?</h3><p class="emerg-sub">Se tiver, não espere: venha direto ao plantão 24h.</p><div class="emerg-lista" id="emerg-lista"></div><button class="bt bt-linha" type="button" id="emerg-nao">Nenhum destes, voltar</button><button class="redondo fechar" type="button" id="emerg-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
-
-<!-- V · estrutura -->
-<section class="cap m-vidro" id="estrutura" aria-labelledby="est-tit">
-  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V10C400 30 900 50 1440 20v28Z" fill="currentColor"/></svg></span>
-  <div class="dentro">
-    <div class="cab">
-      <div><p class="rot rv">VI · estrutura</p><h2 class="tit m rv" id="est-tit">Por dentro, cada sala tem <em>uma</em> função.</h2></div>
-      <div class="ctrl rv"><span class="contador" id="sala-cont" aria-live="polite"><b>01</b> / 04</span><button class="redondo" id="sala-ant" aria-label="Sala anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="redondo" id="sala-prox" aria-label="Próxima sala"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    </div>
-    <div class="trilho" id="sala-trilho" data-cur="arraste" tabindex="0" aria-label="Salas do hospital, role para o lado">
-      <article class="sala"><img src="img/internacao.webp" width="1200" height="1500" alt="Gato com colar de proteção, sentado e atento" loading="lazy"><div class="txt"><p class="n">01 · internação</p><h3>Internação</h3><p>Para quem precisa ficar: acompanhamento dia e noite, medicação no horário e notícias para o tutor.</p></div></article>
-      <article class="sala"><img src="img/cirurgico.webp" width="1200" height="1500" alt="Mãos de luvas cuidando de um pet sob a luz do centro cirúrgico" loading="lazy"><div class="txt"><p class="n">02 · centro cirúrgico</p><h3>Centro cirúrgico</h3><p>Cirurgias com anestesista e monitorização durante todo o procedimento.</p></div></article>
-      <article class="sala"><img src="img/laboratorio.webp" width="1200" height="1500" alt="Microscópio de laboratório" loading="lazy"><div class="txt"><p class="n">03 · exames</p><h3>Exames</h3><p>Exames de rotina e de urgência que ajudam a equipe a decidir mais rápido.</p></div></article>
-      <article class="sala"><img src="img/recepcao.webp" width="1400" height="1496" alt="Recepção da Vet Medical, com cadeiras e balança" loading="lazy"><div class="txt"><p class="n">04 · recepção</p><h3>Recepção</h3><p>Onde tudo começa, de dia ou de madrugada. A foto é da própria clínica.</p></div></article>
-    </div>
-  </div>
-</section>
-
-<!-- VI · plantão -->
-<section class="cap m-noite plantao" id="plantao" aria-labelledby="plantao-tit">
-  <img src="img/plantao.webp" width="2600" height="1857" alt="Beagle descansando a cabeça numa almofada escura" loading="lazy">
-  <div class="dentro">
-    <p class="rot rv">VII · plantão 24h</p>
-    <h2 class="tit rv" id="plantao-tit">Às 3 da manhã, o cuidado <em>das 3 da tarde</em>.</h2>
-    <ol class="passos-plantao rv"><li><b>1</b>Chegue direto ou avise no WhatsApp que está a caminho.</li><li><b>2</b>Um veterinário de plantão avalia a urgência assim que vocês entram.</li><li><b>3</b>Se precisar ficar, a internação acompanha dia e noite, e você recebe notícias.</li></ol>
-    <div class="dial rv">
-      <label for="hora-dial"><span>Arraste para escolher a hora</span><span id="hora-dial-v">03:00</span></label>
-      <input type="range" id="hora-dial" min="0" max="23" step="1" value="3" aria-valuetext="3 horas">
-      <p class="resposta" id="hora-resp"></p>
-      <a class="bt bt-coral" style="margin-top:14px" href="https://wa.me/5527995021742?text=Ol%C3%A1!%20%C3%89%20uma%20emerg%C3%AAncia.%20Estou%20indo%20para%20o%20plant%C3%A3o%20com%20meu%20pet." id="hora-bt">Avisar que estou a caminho <svg class="seta" viewBox="0 0 26 12"><path d="M1 6h23M19 1l5 5-5 5"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<!-- VII · equipe -->
-<section class="cap m-papel" id="equipe" aria-labelledby="equipe-tit">
-  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V28C300 4 700 4 1000 20s340 18 440 6v14Z" fill="currentColor"/></svg></span>
-  <div class="dentro equipe">
-    <div class="fotos"><img class="acende" src="img/equipe-1.webp" width="1200" height="1500" alt="Mãos segurando com cuidado um filhote de gato branco" loading="lazy" data-cur="foto"><img class="acende" src="img/equipe-2.webp" width="1200" height="1500" alt="Mãos de luva segurando um filhote de poodle" loading="lazy" data-cur="foto"></div>
-    <div>
-      <p class="rot rv">VIII · equipe</p>
-      <h2 class="tit m rv" id="equipe-tit">As mãos que vão <em>cuidar</em> dele.</h2>
-      <p class="lead rv">Veterinários de plantão, especialistas, anestesia e enfermagem trabalham juntos, no mesmo prédio, a qualquer hora.</p>
-      <div class="frentes rv">
-        <button aria-expanded="true" aria-controls="fr-1">Plantonistas <span aria-hidden="true">+</span></button><div class="resp" id="fr-1"><div><p>Recebem quem chega sem hora marcada, avaliam a urgência e começam o cuidado, de dia ou de madrugada.</p></div></div>
-        <button aria-expanded="false" aria-controls="fr-2">Especialistas <span aria-hidden="true">+</span></button><div class="resp" id="fr-2"><div><p>Onze áreas, do coração à pele, com consulta marcada e retorno acompanhado.</p></div></div>
-        <button aria-expanded="false" aria-controls="fr-3">Anestesia <span aria-hidden="true">+</span></button><div class="resp" id="fr-3"><div><p>Avaliação antes de cada procedimento e acompanhamento do começo ao fim.</p></div></div>
-        <button aria-expanded="false" aria-controls="fr-4">Enfermagem e internação <span aria-hidden="true">+</span></button><div class="resp" id="fr-4"><div><p>Quem fica ao lado do pet internado: medicação, alimentação e conforto no horário.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- VIII · fases da vida -->
-<section class="cap m-salvia-cl" id="fases" aria-labelledby="fases-tit">
-  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V16C500 44 940 44 1440 16v32Z" fill="currentColor"/></svg></span>
-  <div class="dentro fases">
-    <div>
-      <p class="rot rv">IX · fases da vida <b>· nada é guardado</b></p>
-      <h2 class="so-leitor" id="fases-tit">O cuidado de cada fase da vida</h2>
-      <form class="frase rv" id="f-form" autocomplete="off">Meu pet é <span class="campo sel escolha"><button type="button" class="gatilho" id="f-esp" value="gata" aria-haspopup="listbox" aria-expanded="false" aria-controls="f-esp-lista" aria-labelledby="f-esp-rot f-esp">uma gata</button><span class="so-leitor" id="f-esp-rot">Espécie:</span><ul class="lista-esp" id="f-esp-lista" role="listbox" aria-label="Espécie" tabindex="-1" hidden><li role="option" id="f-esp-0" data-v="cão" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4C4.5 4 3 6.5 3 9.5c0 1.6.8 2.8 2 3l1-3.5V15c0 3 2.7 5 6 5s6-2 6-5V9l1 3.5c1.2-.2 2-1.4 2-3C21 6.5 19.5 4 17 4c-1.2 0-2 .8-3 .8h-4C9 4.8 8.2 4 7 4Z"/><path d="M10 13h.01M14 13h.01M11 16.5h2"/></svg><span>um cão</span></li><li role="option" id="f-esp-1" data-v="cadela" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4C4.5 4 3 6.5 3 9.5c0 1.6.8 2.8 2 3l1-3.5V15c0 3 2.7 5 6 5s6-2 6-5V9l1 3.5c1.2-.2 2-1.4 2-3C21 6.5 19.5 4 17 4c-1.2 0-2 .8-3 .8h-4C9 4.8 8.2 4 7 4Z"/><path d="M10 13h.01M14 13h.01M11 16.5h2"/></svg><span>uma cadela</span></li><li role="option" id="f-esp-2" data-v="gato" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10 4.5 3.5 9 6.5h6l4.5-3L19 10c.7 1.1 1 2.3 1 3.5 0 4-3.6 6.5-8 6.5s-8-2.5-8-6.5c0-1.2.3-2.4 1-3.5Z"/><path d="M9.5 13h.01M14.5 13h.01M11 16h2M3 15l4 .5M21 15l-4 .5"/></svg><span>um gato</span></li><li role="option" id="f-esp-3" data-v="gata" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10 4.5 3.5 9 6.5h6l4.5-3L19 10c.7 1.1 1 2.3 1 3.5 0 4-3.6 6.5-8 6.5s-8-2.5-8-6.5c0-1.2.3-2.4 1-3.5Z"/><path d="M9.5 13h.01M14.5 13h.01M11 16h2M3 15l4 .5M21 15l-4 .5"/></svg><span>uma gata</span></li></ul></span>, se chama <label class="campo"><input id="f-nome" aria-label="Nome do pet" value="Mel" maxlength="14"></label> e tem <label class="campo"><input id="f-idade" aria-label="Idade em anos" inputmode="numeric" value="9" maxlength="2"></label> anos.</form>
-      <p class="lead" id="f-lead" aria-live="polite"></p>
-      <ul class="ficha" id="f-lista"></ul>
-      <p class="aviso">Orienta, não diagnostica. Não substitui a consulta.</p>
-    </div>
-    <img class="foto acende" src="img/fases.webp" width="1200" height="1500" alt="Gato ruivo de pelo longo deitado, de olhos semicerrados" loading="lazy" data-cur="foto">
-  </div>
-</section>
-
-<!-- X · agenda -->
-<section class="cap m-coral agenda" id="agenda" aria-labelledby="agenda-tit">
-  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V20C360 44 1080 44 1440 20v28Z" fill="currentColor"/></svg></span>
-  <div class="dentro">
-    <div>
-      <p class="rot rv">X · agendar</p>
-      <h2 class="tit m rv" id="agenda-tit">Escolha o cuidado, o dia e <em>a hora</em>.</h2>
-      <p class="lead rv">A recepção confirma pelo WhatsApp. Para emergência, não precisa agendar: venha direto, o plantão é 24 horas.</p>
-      <img class="foto acende" src="img/agenda.webp" width="1500" height="1000" alt="Pata de um cão apoiada nas mãos do tutor" loading="lazy" data-cur="foto">
-    </div>
-    <form class="ficha-ag rv" id="ag" novalidate>
-      <ol class="passos" id="ag-passos"><li aria-current="step"><b>I</b>cuidado</li><li><b>II</b>dia e hora</li><li><b>III</b>seu pet</li><li><b>IV</b>confirmar</li></ol>
-      <div class="etapa" data-e="1"><h3>Do que ele precisa?</h3><div class="opcoes" role="group" aria-label="Tipo de atendimento" id="ag-tipo"></div><div class="opcoes" role="group" aria-label="Especialidade" id="ag-esp" hidden></div></div>
-      <div class="etapa" data-e="2" hidden><h3>Quando fica bom para você?</h3><div class="opcoes" role="group" aria-label="Dia" id="ag-dia"></div><div class="opcoes" role="group" aria-label="Período" id="ag-periodo"></div></div>
-      <div class="etapa" data-e="3" hidden><h3>Conte sobre ele.</h3><div class="opcoes" role="group" aria-label="Espécie" id="ag-esp-pet" style="margin-bottom:16px"></div><div class="campos"><label>Nome do pet<input id="ag-nome" maxlength="20" autocomplete="off"></label><label>Idade (anos)<input id="ag-idade" inputmode="numeric" maxlength="2" autocomplete="off"></label><label style="grid-column:1/-1">Seu nome<input id="ag-tutor" maxlength="40" autocomplete="name"></label></div></div>
-      <div class="etapa" data-e="4" hidden><h3>Confira e envie.</h3><dl class="resumo" id="ag-resumo"></dl><div class="msg" id="ag-msg"></div></div>
-      <div class="rodape-ag"><button class="bt bt-linha" type="button" id="ag-volta" hidden>Voltar</button><span></span><button class="bt bt-petroleo" type="button" id="ag-segue">Continuar <svg class="seta" viewBox="0 0 26 12"><path d="M1 6h23M19 1l5 5-5 5"/></svg></button><a class="bt bt-coral" id="ag-envia" hidden href="#">Enviar no WhatsApp <svg class="seta" viewBox="0 0 26 12"><path d="M1 6h23M19 1l5 5-5 5"/></svg></a><p class="erro" id="ag-erro" aria-live="polite"></p></div>
     </form>
   </div>
 </section>
 
-<!-- XI · como chegar -->
-<section class="cap m-vidro" id="chegar" aria-labelledby="chegar-tit">
-  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V24C360 0 1080 0 1440 24v24Z" fill="currentColor"/></svg></span>
-  <div class="dentro chegar">
-    <div>
-      <p class="rot rv">XI · como chegar</p>
-      <h2 class="tit m rv" id="chegar-tit">Av. Saturnino de Brito, <em>1310</em>.</h2>
-      <p class="lead rv">Santa Helena, Vitória (ES). Procure a placa verde com a pata coral.</p>
-      <div class="horas rv"><div><span>Plantão e internação</span><span>24 horas, todos os dias</span></div><div><span>Consultas com especialista</span><span>com hora marcada</span></div><div><span>WhatsApp</span><span>(27) 99502-1742</span></div></div>
-      <div class="bts rv" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px"><a class="bt bt-petroleo" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20Saturnino%20de%20Brito%2C%201310%2C%20Vit%C3%B3ria%20-%20ES&amp;destination_place_id=ChIJp7YMPuwXuAARizw20ROFSWw">Rota no Maps <svg class="seta" viewBox="0 0 26 12"><path d="M1 6h23M19 1l5 5-5 5"/></svg></a><a class="bt bt-linha" href="https://waze.com/ul?q=Av.%20Saturnino%20de%20Brito%2C%201310%2C%20Vit%C3%B3ria&amp;navigate=yes">Waze</a></div>
+<!-- 8 · COMO CHEGAR E PERGUNTAS -->
+<section class="sx pal-b cg" id="chegar" aria-labelledby="cg-tit">
+  <div class="cg-cab">
+    <h2 class="tit" id="cg-tit">Av. Saturnino de Brito, 1310.</h2>
+    <div class="cg-info">
+      <p>Santa Helena, Vitória (ES). Aberto todas as horas, todos os dias, inclusive feriados.</p>
+      <p class="cg-links"><a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20Saturnino%20de%20Brito%2C%201310%2C%20Vit%C3%B3ria%20-%20ES&amp;destination_place_id=ChIJp7YMPuwXuAARizw20ROFSWw" target="_blank" rel="noopener">Abrir a rota no Google Maps</a><a class="link" href="https://waze.com/ul?q=Av.%20Saturnino%20de%20Brito%2C%201310%2C%20Vit%C3%B3ria&amp;navigate=yes" target="_blank" rel="noopener">Ir pelo Waze</a></p>
     </div>
-    <div class="mapa rv" id="mapa" data-cur="arraste"><canvas id="mapa-c" role="img" aria-label="Esquema do bairro Santa Helena com a Av. Saturnino de Brito e a Vet Medical no número 1310"></canvas><div class="zoom"><button class="redondo" id="mapa-mais" aria-label="Aproximar o mapa"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button><button class="redondo" id="mapa-menos" aria-label="Afastar o mapa"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="redondo" id="mapa-centro" aria-label="Centralizar no hospital"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div><span class="dica">esquema, fora de escala · arraste</span></div>
   </div>
-</section>
-
-<!-- XII · perguntas -->
-<section class="cap m-papel" id="perguntas" aria-labelledby="perguntas-tit">
-  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V14C400 40 1000 44 1440 12v36Z" fill="currentColor"/></svg></span>
-  <div class="dentro">
-    <p class="rot rv">XII · antes de vir</p>
-    <h2 class="tit m rv" id="perguntas-tit">O que os tutores <em>perguntam</em>.</h2>
-    <div class="faq rv" id="faq">
-      <button aria-expanded="false" aria-controls="q1">É uma emergência à noite. O que eu faço? <span aria-hidden="true">+</span></button><div class="resp" id="q1"><div><p>Venha direto: o plantão funciona 24 horas. Se puder, mande uma mensagem no WhatsApp contando o que aconteceu e que está a caminho.</p></div></div>
-      <button aria-expanded="false" aria-controls="q2">Preciso marcar consulta com especialista? <span aria-hidden="true">+</span></button><div class="resp" id="q2"><div><p>Sim. Escolha a especialidade na agenda acima e envie pelo WhatsApp; a recepção confirma o dia e a hora.</p></div></div>
-      <button aria-expanded="false" aria-controls="q3">O que levar na consulta? <span aria-hidden="true">+</span></button><div class="resp" id="q3"><div><p>A carteira de vacinação, exames anteriores, o nome dos remédios que ele usa e, para gatos, a caixa de transporte.</p></div></div>
-      <button aria-expanded="false" aria-controls="q4">Posso visitar meu pet internado? <span aria-hidden="true">+</span></button><div class="resp" id="q4"><div><p>Combine o horário com a equipe da internação pelo WhatsApp.</p></div></div>
-      <button aria-expanded="false" aria-controls="q5">Vocês atendem gatos? <span aria-hidden="true">+</span></button><div class="resp" id="q5"><div><p>Sim. Há medicina felina, com atendimento pensado para gatos.</p></div></div>
-      <button aria-expanded="false" aria-controls="q6">Quais as formas de pagamento? <span aria-hidden="true">+</span></button><div class="resp" id="q6"><div><p>Confirme pelo WhatsApp antes de vir.</p></div></div>
+  <div class="cg-grade">
+    <div class="cg-vista">
+    <figure class="fachada"><picture><source type="image/avif" srcset="img/fachada-720.avif 720w, img/fachada-1200.avif 1200w, img/fachada-1800.avif 1800w" sizes="(max-width: 900px) calc(100vw - 32px), 1200px"><img src="img/fachada-1200.webp" srcset="img/fachada-720.webp 720w, img/fachada-1200.webp 1200w, img/fachada-1800.webp 1800w" sizes="(max-width: 900px) calc(100vw - 32px), 1200px" width="1800" height="1200" alt="Fachada da Vet Medical com a placa verde, na Avenida Saturnino de Brito" loading="lazy"></picture><span class="real">Foto da clínica</span></figure>
+      <figure class="mapa">
+      <img src="img/mapa.webp" width="1600" height="1100" alt="Mapa de Santa Helena, em Vitória, com a Vet Medical marcada na Avenida Saturnino de Brito" loading="lazy">
+      <span class="pino" aria-hidden="true"><i></i></span>
+      <figcaption>© colaboradores do OpenStreetMap</figcaption>
+    </figure>
+    </div>
+    <div class="faq">
+      <h3 class="faq-tit">Antes de vir</h3>
+      <details><summary>É uma emergência à noite. O que eu faço?</summary><p>Venha direto: o plantão não fecha. Se puder, mande uma mensagem no WhatsApp contando o que aconteceu e que está a caminho.</p></details>
+      <details><summary>Preciso marcar consulta com especialista?</summary><p>Sim. Escolha a especialidade na agenda logo acima e envie pelo WhatsApp; a recepção confirma o dia e a hora.</p></details>
+      <details><summary>O que levar na consulta?</summary><p>A carteira de vacinação, exames anteriores, o nome dos remédios que ele usa e, para gatos, a caixa de transporte.</p></details>
+      <details><summary>Posso visitar meu pet internado?</summary><p>Combine o horário com a equipe da internação pelo WhatsApp.</p></details>
+      <details><summary>Vocês atendem gatos?</summary><p>Sim. Há medicina felina, com atendimento pensado para gatos.</p></details>
+      <details><summary>Quais as formas de pagamento?</summary><p>Confirme pelo WhatsApp antes de vir.</p></details>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="rod" id="rod">
-  <svg class="vm" viewBox="0 0 560 220" aria-hidden="true"><text class="tr" x="0" y="170" pathLength="1" font-family="Fraunces, Georgia, serif" font-size="210" font-weight="500" letter-spacing="-10">vm</text><circle cx="300" cy="48" r="17"/><circle cx="340" cy="34" r="15"/><circle cx="376" cy="50" r="13"/><circle cx="396" cy="84" r="11"/></svg>
-  <p class="rod-tit">A luz fica acesa. <em>Pode vir.</em></p>
-  <div class="rod-grade">
-    <div><h3>Vet Medical</h3><p>Hospital veterinário 24 horas<br>Av. Saturnino de Brito, 1310<br>Santa Helena · Vitória (ES)</p></div>
-    <div><h3>Contato</h3><p><a href="https://wa.me/5527995021742?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Vet%20Medical.">WhatsApp (27) 99502-1742</a><br><a href="https://www.instagram.com/vetmedical.vix/">Instagram @vetmedical.vix</a></p></div>
-    <div><h3>Navegar</h3><p><a href="#especialidades">Especialidades</a> · <a href="#estrutura">Estrutura</a> · <a href="#agenda">Agendar</a> · <a href="#chegar">Como chegar</a></p></div>
+<footer class="rodape pal-d">
+  <p class="tit rd-frase">A luz fica acesa. Pode vir.</p>
+  <div class="rd-cols">
+    <p><b class="rd-logo"><svg viewBox="0 0 245 84" role="img" aria-label="Vet Medical, hospital veterinário"><use href="#vm-logo"/></svg></b>Av. Saturnino de Brito, 1310<br>Santa Helena, Vitória (ES)</p>
+    <p><b>Fale com a gente</b><a class="link" href="https://wa.me/5527995021742" target="_blank" rel="noopener">WhatsApp (27) 99502-1742</a><br><a class="link" href="tel:+5527995021742">Ligar (27) 99502-1742</a><br><a class="link" href="https://www.instagram.com/vetmedical.vix/" target="_blank" rel="noopener">Instagram @vetmedical.vix</a></p>
   </div>
-  <p class="creditos">Prévia de site, não publicada. Fotos de banco do Unsplash (licença Unsplash): Nicolás Pinilla, Zoë Gayah Jonker, Ian Talmacs, Ryunosuke Kikuno, Sueda Güzeldere, Judy Beth Morris, Henry Lai, Hans Ott, Joe Caione, Adrian Vazquez, Ayla Verschueren, Inc inductgroup, James Barker, Ana María Salazar, Alberto Lung, Arseny Togulev, Logan Gutierrez, FLOUFFY, Sandie Peters, Maksym Sirman e Shane. A placa e a recepção são fotos da própria clínica.</p>
+  <p class="creditos">Prévia de site, não publicada. Fotos de banco do Unsplash (licença Unsplash) marcadas como exemplo até chegarem as fotos da clínica. A internação, o consultório, a recepção e a fachada são fotos da própria clínica. Mapa © colaboradores do OpenStreetMap.</p>
 </footer>
-<div class="folha-pront" id="folha-pront" aria-hidden="true"></div>
-<script src="js/main.js" defer></script>
+<script src="js/v33.js"></script>
+<script src="js/s7.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>
