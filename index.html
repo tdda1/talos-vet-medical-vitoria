@@ -4,289 +4,329 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Vet Medical · Hospital Veterinário 24 horas em Vitória</title>
-<meta name="description" content="Hospital veterinário 24 horas em Santa Helena, Vitória (ES): emergência, internação, cirurgias, clínica geral e 11 especialidades. Agende pelo WhatsApp.">
-<meta name="theme-color" content="#0B4A4F">
-<link rel="icon" href="assets/img/vm.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fontes/dm-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fontes/dm-serif-italico.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fontes/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/fachada-cel.webp" media="(max-width: 760px)">
-<link rel="preload" as="image" href="assets/img/fachada-pc.webp" media="(min-width: 761px) and (orientation: landscape)">
-<link rel="preload" as="image" href="assets/img/fachada-alta.webp" media="(min-width: 761px) and (orientation: portrait)">
-<link rel="stylesheet" href="css/style.css">
+<title>Vet Medical · Hospital Veterinário 24h em Vitória</title>
+<meta name="description" content="Hospital veterinário 24 horas em Santa Helena, Vitória (ES). Plantão, internação, centro cirúrgico e 11 especialidades para cães e gatos.">
+<meta name="theme-color" content="#031618">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%230B4A4F'/%3E%3Ccircle cx='45' cy='14' r='5' fill='%23E08A6F'/%3E%3Ccircle cx='54' cy='19' r='4' fill='%23E08A6F'/%3E%3Ccircle cx='57' cy='28' r='3' fill='%23E08A6F'/%3E%3Ctext x='7' y='48' font-family='Georgia' font-size='36' fill='%23F1ECDF'%3Evm%3C/text%3E%3C/svg%3E">
 <script>
-(function () {
-  var d = document.documentElement, t = null, q = location.search, visto = false;
-  try { t = localStorage.getItem('vm-tema'); } catch (e) {}
-  if (/modo=escuro/.test(q)) t = 'escuro'; else if (/modo=claro/.test(q)) t = 'claro';
-  if (t !== 'claro' && t !== 'escuro') { var h = new Date().getHours(); t = (h >= 19 || h < 6) ? 'escuro' : 'claro'; }
-  d.dataset.tema = t;
-  try { visto = sessionStorage.getItem('vm-vinheta') === '1'; } catch (e) {}
-  var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (/sem-vinheta/.test(q) || visto || calmo) d.classList.add('sem-vinheta');
-  d.classList.add('js');
-})();
+(function(){var d=document.documentElement;try{var m=localStorage.getItem('vet-modo');if(m)d.dataset.modo=m;}catch(e){}
+if(/[?&]sem-vinheta\b/.test(location.search))d.classList.add('sem-vinheta');else{try{if(sessionStorage.getItem('vet-filme'))d.classList.add('sem-vinheta');sessionStorage.setItem('vet-filme','1');}catch(e){}}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('sem-vinheta');})();
 </script>
+<link rel="preload" href="fontes/fraunces-normal-6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/atkinson-hyperlegible-next-normal-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/cao.webp" as="image">
+<link rel="stylesheet" href="css/vet.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-vm" viewBox="0 0 120 80">
-    <text x="2" y="70" font-family="'DM Serif Display', Georgia, serif" font-size="78" letter-spacing="-6" fill="currentColor">vm</text>
-    <circle cx="80" cy="12" r="7.2" fill="var(--pata, currentColor)"/>
-    <circle cx="96" cy="17" r="6" fill="var(--pata, currentColor)"/>
-    <circle cx="108" cy="30" r="4.4" fill="var(--pata, currentColor)"/>
-    <circle cx="111" cy="47" r="3.4" fill="var(--pata, currentColor)"/>
-  </symbol>
-  <symbol id="i-pata" viewBox="0 0 40 40">
-    <ellipse cx="20" cy="27" rx="9.5" ry="8" fill="currentColor"/>
-    <circle cx="8" cy="16" r="4.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="4.4" fill="currentColor"/>
-    <circle cx="24.5" cy="8.5" r="4.4" fill="currentColor"/><circle cx="32" cy="16" r="4.2" fill="currentColor"/>
-  </symbol>
-  <symbol id="i-zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.2Z"/></symbol>
-  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 16.5v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.7 2 2 0 0 1 3.1 1.5h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.4a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
-  <symbol id="i-sol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></g></symbol>
-  <symbol id="i-lua" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></symbol>
-  <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21.5s-7-6.2-7-11.8a7 7 0 0 1 14 0c0 5.6-7 11.8-7 11.8Z"/><circle cx="12" cy="9.6" r="2.6"/></g></symbol>
-  <symbol id="i-relogio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></g></symbol>
-  <symbol id="i-casa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 10.5 12 3.5l8.5 7V20a.8.8 0 0 1-.8.8h-5v-6h-5.4v6h-5a.8.8 0 0 1-.8-.8Z"/></symbol>
-  <symbol id="i-estrela" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8Z"/></symbol>
-  <symbol id="i-lupa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></g></symbol>
-</svg>
+<a class="pular" href="#hospital">Pular para o conteúdo</a>
+<div class="filme" id="filme" aria-hidden="true">
+  <svg viewBox="0 0 1100 220"><path class="linha" pathLength="1" d="M0 130 H360 l18 -10 l14 10 H470 l16 34 l26 -150 l26 176 l18 -60 H620 l14 -14 l16 14 H780"/><circle cx="812" cy="70" r="11"/><circle cx="846" cy="52" r="11"/><circle cx="880" cy="58" r="10"/><circle cx="905" cy="82" r="9"/><text x="790" y="158">vet medical</text></svg>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"><div class="cur-anel"><span id="cur-txt"></span></div><div class="cur-ponto"></div></div>
 
-<div class="vinheta" id="vinheta" aria-hidden="true">
-  <div class="vin-trilha">
-    <svg class="vin-pegada p1"><use href="#i-pata"/></svg>
-    <svg class="vin-pegada p2"><use href="#i-pata"/></svg>
-    <svg class="vin-pegada p3"><use href="#i-pata"/></svg>
-    <svg class="vin-pegada p4"><use href="#i-pata"/></svg>
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="Vet Medical, hospital veterinário 24 horas, voltar ao início">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="20" fill="#F1ECDF"/><text x="7" y="46" font-family="Fraunces, Georgia, serif" font-size="38" font-weight="600" letter-spacing="-2.5" fill="#0B4A4F">vm</text><circle cx="45" cy="14" r="4" fill="#E08A6F"/><circle cx="53" cy="18" r="3.2" fill="#E08A6F"/><circle cx="57.5" cy="26" r="2.4" fill="#E08A6F"/></svg>
+    <span><b>vet medical</b><small>Hospital veterinário 24h</small></span>
+  </a>
+  <nav aria-label="Capítulos principais"><a href="#hospital">O hospital</a><a href="#especialidades">Especialidades</a><a href="#estrutura">Estrutura</a><a href="#equipe">Equipe</a><a href="#chegar">Como chegar</a></nav>
+  <div class="acoes">
+    <a class="bt bt-coral" href="#agenda">Agendar <svg class="seta" viewBox="0 0 26 12"><path d="M1 6h23M19 1l5 5-5 5"/></svg></a>
+    <a class="redondo zap-topo" href="https://wa.me/5527995021742?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Vet%20Medical." aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.4-.3Z"/></svg></a>
+    <button class="redondo" id="modo" aria-pressed="false" aria-label="Mudar para o modo claro"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+    <button class="redondo" id="abre-menu" aria-expanded="false" aria-controls="menu" aria-label="Abrir o menu"><svg viewBox="0 0 24 24"><path d="M4 9h16M4 15h10"/></svg></button>
   </div>
-  <div class="vin-marca">
-    <svg class="vin-vm" viewBox="0 0 120 80"><use href="#i-vm"/></svg>
-    <p class="vin-nome"><span>Vet Medical</span><span>hospital veterinário · 24 h</span></p>
+  <canvas class="monitor" id="monitor" aria-hidden="true"></canvas>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <button class="redondo fechar" id="fecha-menu" aria-label="Fechar o menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <ol>
+    <li><a href="#inicio"><small>I</small>A noite inteira</a></li>
+    <li><a href="#hospital"><small>II</small>O hospital</a></li>
+    <li><a href="#vozes"><small>III</small>Avaliações</a></li>
+    <li><a href="#especialidades"><small>IV</small>Especialidades</a></li>
+    <li><a href="#onde-doi"><small>V</small>Onde dói</a></li>
+    <li><a href="#estrutura"><small>VI</small>Estrutura</a></li>
+    <li><a href="#plantao"><small>VII</small>Plantão 24h</a></li>
+    <li><a href="#equipe"><small>VIII</small>Equipe</a></li>
+    <li><a href="#fases"><small>IX</small>Fases da vida</a></li>
+    <li><a href="#agenda"><small>X</small>Agendar</a></li>
+    <li><a href="#chegar"><small>XI</small>Como chegar</a></li>
+    <li><a href="#perguntas"><small>XII</small>Perguntas</a></li>
+  </ol>
+  <div class="lado">
+    <p class="agora vivo"><i aria-hidden="true"></i><span data-agora>Plantão aberto agora</span></p>
+    <a class="bt bt-coral" href="https://wa.me/5527995021742?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20o%20plant%C3%A3o%20da%20Vet%20Medical.">WhatsApp do plantão <svg class="seta" viewBox="0 0 26 12"><path d="M1 6h23M19 1l5 5-5 5"/></svg></a>
+    <p class="nota">Av. Saturnino de Brito, 1310 · Santa Helena · Vitória (ES)</p>
   </div>
 </div>
 
-<a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
-
-<header class="topo" id="topo">
-  <a class="topo-marca" href="#inicio" aria-label="Vet Medical, início">
-    <svg class="topo-vm" viewBox="0 0 120 80" aria-hidden="true"><use href="#i-vm"/></svg>
-    <span class="topo-nome">Vet Medical<small>hospital veterinário 24 h</small></span>
-  </a>
-  <div class="topo-acoes">
-    <a class="topo-sos" href="tel:+552730294466" aria-label="Ligar para a Vet Medical, (27) 3029-4466"><svg aria-hidden="true"><use href="#i-tel"/></svg><span>Emergência</span></a>
-    <button class="topo-bt" id="bt-tema" type="button" aria-label="Mudar para o modo escuro"><svg class="ic-lua" aria-hidden="true"><use href="#i-lua"/></svg><svg class="ic-sol" aria-hidden="true"><use href="#i-sol"/></svg></button>
-    <button class="topo-bt topo-menu" id="bt-menu" type="button" aria-expanded="false" aria-controls="indice" aria-label="Abrir o índice"><span></span><span></span></button>
-  </div>
-</header>
-
-<nav class="indice" id="indice" aria-label="Índice do site" aria-hidden="true" inert>
-  <div class="indice-fundo"></div>
-  <div class="indice-cx">
-    <p class="indice-rot">Para onde você quer ir?</p>
-    <ol>
-      <li><a href="#inicio"><span>01</span>Porta aberta</a></li>
-      <li><a href="#plantao"><span>02</span>Relógio do plantão</a></li>
-      <li><a href="#especialidades"><span>03</span>Especialidades</a></li>
-      <li><a href="#casa"><span>04</span>A casa</a></li>
-      <li><a href="#dicas"><span>05</span>Dicas da Vet Medical</a></li>
-      <li><a href="#avaliacoes"><span>06</span>Avaliações</a></li>
-      <li><a href="#chegar"><span>07</span>Como chegar</a></li>
-    </ol>
-    <div class="indice-pe">
-      <a class="bt bt-coral" href="https://wa.me/5527995021742?text=Ol%C3%A1%2C%20Vet%20Medical!%20Quero%20agendar%20uma%20consulta%20para%20o%20meu%20pet." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Agendar pelo WhatsApp</a>
-      <button class="indice-fechar" id="bt-fechar" type="button">Fechar <kbd>Esc</kbd></button>
-    </div>
-  </div>
-</nav>
-
 <main id="conteudo">
-
-<section class="porta" id="inicio" data-secao="inicio" aria-labelledby="porta-tit">
-  <picture class="porta-foto">
-    <source media="(min-width: 761px) and (orientation: landscape)" srcset="assets/img/fachada-pc.webp">
-    <source media="(min-width: 761px)" srcset="assets/img/fachada-alta.webp">
-    <img src="assets/img/fachada-cel.webp" alt="Fachada da Vet Medical na Avenida Saturnino de Brito, com a placa verde do hospital veterinário" width="1200" height="1468" fetchpriority="high">
-  </picture>
-  <div class="porta-veu" aria-hidden="true"></div>
-  <div class="porta-txt">
-    <h1 class="porta-rot" id="porta-tit">Hospital veterinário 24 horas · Vitória (ES)</h1>
-    <p class="porta-tit">Porta aberta <em>a qualquer hora.</em></p>
-    <p class="porta-lead">Emergência, internação e cirurgias, de dia e de madrugada. Clínica geral e 11 especialidades com hora marcada, em Santa Helena.</p>
-    <div class="porta-bts">
-      <a class="bt bt-coral" href="https://wa.me/5527995021742?text=Ol%C3%A1%2C%20Vet%20Medical!%20%C3%89%20uma%20emerg%C3%AAncia%3A%20estou%20indo%20com%20o%20meu%20pet." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Emergência: chamar agora</a>
-      <a class="bt bt-vidro" href="https://wa.me/5527995021742?text=Ol%C3%A1%2C%20Vet%20Medical!%20Quero%20agendar%20uma%20consulta%20para%20o%20meu%20pet." target="_blank" rel="noopener">Agendar consulta<svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+<!-- I · palco -->
+<section class="palco" id="inicio" data-esp="cao" aria-label="Abertura">
+  <div class="palco-in" id="palco-in">
+    <div class="gigante" aria-hidden="true">24<span>h</span></div>
+    <canvas class="luz" id="luz" aria-hidden="true"></canvas>
+    <div class="pet" data-cur="foto">
+      <img class="cao" src="img/cao.webp" width="1800" height="2250" alt="Cão de pelo caramelo e peito branco olhando para a frente, iluminado no escuro" fetchpriority="high">
+      <img class="gato" src="img/gato.webp" width="1800" height="2250" alt="Gato de pelo laranja e peito branco olhando para a frente, iluminado no escuro" loading="lazy">
     </div>
-    <p class="porta-agora"><span class="pulso" aria-hidden="true"></span><span id="agora-txt">Atendimento 24 horas, todos os dias.</span> <a href="tel:+552730294466">Ou ligue: (27) 3029-4466</a></p>
+    <div class="veu"></div><div class="grao"></div>
+    <div class="texto">
+      <p class="vivo"><i aria-hidden="true"></i><span data-agora>Plantão aberto agora · Vitória</span></p>
+      <h1>A noite inteira, <em>de olho</em> neles.</h1>
+      <p class="lead">Hospital veterinário 24 horas em Santa Helena, Vitória. Plantão, internação, centro cirúrgico e 11 especialidades para cães e gatos.</p>
+      <div class="bts"><a class="bt bt-coral" href="#agenda">Agendar consulta <svg class="seta" viewBox="0 0 26 12"><path d="M1 6h23M19 1l5 5-5 5"/></svg></a><a class="bt bt-linha" href="https://wa.me/5527995021742?text=Ol%C3%A1!%20%C3%89%20uma%20emerg%C3%AAncia.%20Estou%20indo%20para%20o%20plant%C3%A3o%20com%20meu%20pet.">Emergência agora</a></div>
+    </div>
+    <div class="base">
+      <div class="fatos"><span><b>24 h</b>todos os dias</span><span><b>4,6</b>735 avaliações</span><span><b>11</b>especialidades</span></div>
+      <div class="troca" role="group" aria-label="Ver cão ou gato"><button aria-pressed="true" data-e="cao">Cão</button><button aria-pressed="false" data-e="gato">Gato</button></div>
+      <span class="capn" aria-hidden="true"><b>I</b> / XII</span>
+    </div>
   </div>
 </section>
 
-<section class="plantao" id="plantao" data-secao="plantao" aria-labelledby="plantao-tit" data-fase="dia">
-  <div class="plantao-cx">
-    <div class="plantao-txt">
-      <p class="rotulo">Relógio do plantão</p>
-      <h2 id="plantao-tit">Gire o relógio. <em>A porta continua aberta.</em></h2>
-      <p class="plantao-dica">Arraste o ponto coral pelo anel, toque numa hora ou use as setas. O relógio abre na hora de agora, em Vitória.</p>
-      <div class="plantao-painel" aria-live="polite">
-        <p class="plantao-hora"><span id="ph-hora">12:00</span> <span id="ph-fase">meio do dia</span></p>
-        <ul class="plantao-lista">
-          <li class="sempre"><b>Emergência</b><span>porta aberta</span></li>
-          <li class="sempre"><b>Internação</b><span>atendimento 24 h</span></li>
-          <li class="sempre"><b>Cirurgias</b><span>no próprio hospital</span></li>
-          <li class="marcada"><b>Especialidades</b><span>com hora marcada</span></li>
+<!-- II · o hospital -->
+<section class="cap m-papel" id="hospital" aria-labelledby="hospital-tit">
+  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V30C240 6 480 0 720 0s480 6 720 30v18Z" fill="currentColor"/></svg></span>
+  <div class="dentro">
+    <p class="rot rv">II · o hospital</p>
+    <h2 class="tit rv" id="hospital-tit">Um hospital que <em>não fecha</em> a porta.</h2>
+    <p class="lead rv">Na Av. Saturnino de Brito, em Santa Helena, o plantão recebe quem chega a qualquer hora, a internação acompanha quem precisa ficar e o centro cirúrgico fica de prontidão. As consultas com especialista acontecem com hora marcada, no mesmo prédio, para o cuidado seguir de um andar ao outro sem o tutor precisar recomeçar a história.</p>
+    <div class="hosp" style="margin-top:56px">
+      <figure class="foto acende" data-cur="foto"><img src="img/placa.webp" width="1500" height="620" alt="A placa verde da Vet Medical, com a pata coral, na fachada da Av. Saturnino de Brito" loading="lazy"><figcaption>Av. Saturnino de Brito, 1310 · Santa Helena · a placa verde com a pata coral</figcaption></figure>
+      <div class="relogio rv">
+        <p class="rot" style="margin-bottom:10px">o que funciona</p>
+        <p class="hora" id="rel-hora">agora</p>
+        <div class="quando" role="group" aria-label="Escolha a hora">
+          <button class="pilula" aria-pressed="true" data-q="agora">Agora</button><button class="pilula" aria-pressed="false" data-q="3">Às 3h</button><button class="pilula" aria-pressed="false" data-q="15">Às 15h</button><button class="pilula" aria-pressed="false" data-q="domingo">Domingo</button>
+        </div>
+        <ul id="rel-lista">
+          <li class="aberto"><span>Plantão de emergência</span><span>aberto</span></li>
+          <li class="aberto"><span>Internação</span><span>acompanhando</span></li>
+          <li class="aberto"><span>Centro cirúrgico</span><span>de prontidão</span></li>
+          <li><span>Consultas com especialista</span><span>com hora marcada</span></li>
         </ul>
-        <p class="plantao-conselho" id="ph-conselho">Antes de sair de casa, avise pelo WhatsApp: a recepção já fica sabendo que vocês estão a caminho.</p>
-        <a class="bt bt-coral bt-peq" id="ph-bt" href="https://wa.me/5527995021742?text=Ol%C3%A1%2C%20Vet%20Medical!%20Estou%20a%20caminho%20com%20o%20meu%20pet." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg><span>Avisar que estou a caminho</span></a>
       </div>
     </div>
-    <div class="relogio" id="relogio">
-      <svg class="relogio-svg" viewBox="0 0 400 400" aria-hidden="true">
-        <defs>
-          <radialGradient id="g-ceu" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--ceu-centro)"/><stop offset="1" stop-color="var(--ceu-borda)"/></radialGradient>
-        </defs>
-        <circle cx="200" cy="200" r="190" fill="url(#g-ceu)"/>
-        <circle class="rl-anel" cx="200" cy="200" r="160"/>
-        <path class="rl-arco" id="rl-arco" d=""/>
-        <g id="rl-marcas"></g>
-        <g class="rl-centro">
-          <text x="200" y="196" text-anchor="middle" class="rl-num" id="rl-num">12</text>
-          <text x="200" y="228" text-anchor="middle" class="rl-sub">horas</text>
-        </g>
-      </svg>
-      <div class="rl-astro" id="rl-astro" aria-hidden="true"></div>
-      <div class="rl-alca" id="rl-alca" role="slider" tabindex="0" aria-label="Hora do relógio do plantão" aria-valuemin="0" aria-valuemax="23" aria-valuenow="12" aria-valuetext="12 horas"></div>
-      <div class="rl-bts">
-        <button type="button" id="rl-menos" aria-label="Uma hora antes">−1 h</button>
-        <button type="button" id="rl-agora">agora</button>
-        <button type="button" id="rl-mais" aria-label="Uma hora depois">+1 h</button>
+    <div class="numeros">
+      <p class="rv"><b>24 h</b><span>de portas abertas, inclusive domingos e feriados</span></p>
+      <p class="rv"><b>4,6</b><span>de nota no Google, em 735 avaliações</span></p>
+      <p class="rv"><b>11</b><span>especialidades para cães e gatos</span></p>
+      <p class="rv"><b>1</b><span>endereço em Santa Helena, com estacionamento em frente</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- IX · vozes -->
+<section class="cap m-noite vozes" id="vozes" aria-labelledby="vozes-tit">
+  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V30C240 6 480 0 720 0s480 6 720 30v18Z" fill="currentColor"/></svg></span>
+  <div class="dentro">
+    <div class="cab"><div><p class="rot rv">III · avaliações no Google</p><h2 class="tit m rv" id="vozes-tit">O que os tutores <em>escrevem</em>.</h2></div><div class="nota-google rv"><b>4,6</b><span class="nota">735 avaliações<br>no Google</span></div></div>
+    <div class="palco-voz" id="vozes-lista" aria-live="polite">
+      <blockquote class="voz on">Fui muito bem recebida e senti bastante confiança no atendimento ao meu pet. Ambiente organizado, profissionais dedicados e atendimento rápido. Recomendo muito!<cite>Avaliação no Google · 5 estrelas</cite></blockquote>
+      <blockquote class="voz">Superprofissionais, prestativos e acolhedores. Meu pet foi muito bem atendido e acolhido pela equipe.<cite>Avaliação no Google · 5 estrelas</cite></blockquote>
+      <blockquote class="voz">atendimento completo, com profissionais excelentes e com conhecimento técnico, além do cuidado e carinho.<cite>Avaliação no Google · 5 estrelas</cite></blockquote>
+      <blockquote class="voz">Atendimento excelente da clínica e de todos os profissionais que trabalham lá! Confio de olhos fechados e indico muito!!! Veterinários capacitados, cordiais, atenciosos e carinhosos com nossos pets.<cite>Avaliação no Google · 5 estrelas</cite></blockquote>
+      <blockquote class="voz">Somos clientes há anos, e sinto muita segurança em deixar meus bichinhos aos cuidados da […] e sua equipe maravilhosa. A nova clínica está linda e acolhedora.<cite>Avaliação no Google · 5 estrelas</cite></blockquote>
+      <blockquote class="voz">Faço o acompanhamento da minha cachorrinha nesta clínica há bastante tempo. Os profissionais são muito comprometidos e atenciosos com ela. Me sinto segura com o tratamento que ela recebe e recomendo também para casos de emergência!<cite>Avaliação no Google · 5 estrelas</cite></blockquote>
+      <blockquote class="voz">O atendimento da recepção aos veterinários é excelente. A […] é veterinária das gatinhas que já tive há 30 anos. Sou muito grata à ela e à sua equipe por todo o cuidado, atenção e carinho com todas as gatinhas que já tive e as que tenho atualmente.<cite>Avaliação no Google · 5 estrelas</cite></blockquote>
+      <blockquote class="voz">Atendimento super especial pela […]! Cuida sempre muito bem do meu cachorrinho, atenciosa e amorosa. O ambiente da clinica também é ótimo.<cite>Avaliação no Google · 5 estrelas</cite></blockquote>
+    </div>
+    <div class="ctrl rv"><span class="contador" id="voz-cont"><b>01</b> / 08</span><button class="redondo" id="voz-ant" aria-label="Avaliação anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="redondo" id="voz-prox" aria-label="Próxima avaliação"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><a class="bt bt-linha" href="https://www.google.com/maps/place/?q=place_id:ChIJp7YMPuwXuAARizw20ROFSWw" style="margin-left:10px">Ler no Google</a></div>
+    <p class="nota" style="margin-top:18px">Ao pé da letra, sem o nome de quem escreveu. Nomes de profissionais aparecem como […].</p>
+  </div>
+</section>
+
+<!-- III · especialidades -->
+<section class="cap m-salvia" id="especialidades" aria-labelledby="esp-tit">
+  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V18C300 40 600 46 900 30S1300 0 1440 8v40Z" fill="currentColor"/></svg></span>
+  <div class="dentro">
+    <div class="cab">
+      <div><p class="rot rv">IV · especialidades</p><h2 class="tit rv" id="esp-tit">Onze olhares, <em>um</em> bicho.</h2></div>
+      <div class="ctrl rv"><span class="contador" id="esp-cont" aria-live="polite"><b>01</b> / 11</span><button class="redondo" id="esp-ant" aria-label="Especialidade anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="redondo" id="esp-prox" aria-label="Próxima especialidade"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <p class="lead rv">Do coração à pele, do olho às articulações: cada especialidade tem o seu painel, com o que cuida, os sinais que merecem uma consulta e o atalho para agendar. Filtre por cão ou gato, arraste o trilho ou use as setas.</p>
+    <div class="filtros rv" role="group" aria-label="Filtrar especialidades"><button class="pilula" aria-pressed="true" data-f="todos">Todas</button><button class="pilula" aria-pressed="false" data-f="cao">Para cães</button><button class="pilula" aria-pressed="false" data-f="gato">Para gatos</button></div>
+    <div class="trilho" id="esp-trilho" data-cur="arraste" tabindex="0" aria-label="Especialidades, role para o lado"></div>
+  </div>
+</section>
+<dialog class="painel" id="painel" aria-labelledby="painel-tit"><div class="grade"><img id="painel-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt=""><div class="corpo" id="painel-corpo"></div></div><div class="painel-nav"><button class="redondo" id="painel-ant" aria-label="Especialidade anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="painel-cont" aria-live="polite">01 / 11</span><button class="redondo" id="painel-prox" aria-label="Próxima especialidade"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="redondo fechar" id="painel-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+
+<!-- IV · onde dói -->
+<section class="cap m-noite" id="onde-doi" aria-labelledby="doi-tit">
+  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V24C360 0 1080 0 1440 24v24Z" fill="currentColor"/></svg></span>
+  <div class="dentro doi">
+    <div>
+      <p class="rot rv">V · onde dói</p>
+      <h2 class="tit m rv" id="doi-tit">Mostre <em>onde</em> dói.</h2>
+      <p class="lead rv">Toque no corpo <span id="doi-dele">dele</span>, em quantos lugares precisar. Em poucas perguntas, a gente monta um prontuário de chegada para você levar ou mandar ao plantão.</p>
+      <div class="pront rv" id="pront" data-cur="nativo" role="region" aria-labelledby="pront-tit">
+        <div class="pront-cab">
+          <p class="pront-rot" id="pront-tit">prontuário de chegada <b>· nada é guardado</b></p>
+          <button class="bt-emerg" id="pront-emerg" type="button" aria-haspopup="dialog" aria-controls="emerg"><i aria-hidden="true">!</i><span>É emergência?</span></button>
+          <button class="redondo pront-fecha" id="pront-fecha" type="button" aria-label="Fechar o prontuário (as respostas ficam)" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="pront-mini" id="pront-mini" aria-hidden="true"></div>
+        <div class="pront-prog" id="pront-prog" aria-hidden="true"></div>
+        <p class="so-leitor" id="pront-vivo" aria-live="polite" aria-atomic="true"></p>
+        <div class="pront-passo" id="pront-passo"></div>
+      </div>
+    </div>
+    <div class="foto rv" data-cur="toque" id="doi-foto" data-esp="cao">
+      <img class="f-cao" src="img/onde-doi.webp" width="1440" height="1945" alt="Labrador marrom sentado, olhando para cima, iluminado no escuro" loading="lazy">
+      <img class="f-gato" src="img/onde-doi-gato.webp" width="1440" height="1945" alt="Gato rajado sentado, olhando para cima, iluminado no escuro" loading="lazy" aria-hidden="true">
+      <!-- cada ponto tem a posição no cão (--cx/--cy) e no gato (--gx/--gy), em % da FOTO: a camada .doi-mapa tem a proporção da foto e acompanha o corte (object-fit: cover) -->
+      <div class="doi-mapa">
+      <button class="ponto" data-r="olhos" style="--cx:54.3%;--cy:21.3%;--gx:40.3%;--gy:21.1%" aria-pressed="false"><i></i><b>Olhos</b></button>
+      <button class="ponto" data-r="ouvidos" style="--cx:45%;--cy:26%;--gx:52.8%;--gy:12.3%" aria-pressed="false"><i></i><b>Ouvidos</b></button>
+      <button class="ponto" data-r="boca" style="--cx:66%;--cy:28.6%;--gx:30.4%;--gy:29.2%" aria-pressed="false"><i></i><b>Boca e dentes</b></button>
+      <button class="ponto" data-r="respiracao" style="--cx:66%;--cy:47%;--gx:50%;--gy:47%" aria-pressed="false"><i></i><b>Respiração</b></button>
+      <button class="ponto" data-r="pele" style="--cx:33%;--cy:57%;--gx:66%;--gy:60%" aria-pressed="false"><i></i><b>Pele e pelo</b></button>
+      <button class="ponto" data-r="barriga" style="--cx:47.5%;--cy:66%;--gx:52%;--gy:66%" aria-pressed="false"><i></i><b>Barriga</b></button>
+      <button class="ponto" data-r="patas" style="--cx:58.8%;--cy:89%;--gx:49%;--gy:90%" aria-pressed="false"><i></i><b>Patas</b></button>
       </div>
     </div>
   </div>
 </section>
 
-<section class="esp" id="especialidades" data-secao="especialidades" aria-labelledby="esp-tit">
-  <div class="esp-topo">
-    <p class="rotulo">Especialidades Vet Medical</p>
-    <h2 id="esp-tit">Onze olhares <em>para o mesmo pet.</em></h2>
-    <label class="esp-busca">
-      <svg aria-hidden="true"><use href="#i-lupa"/></svg>
-      <span class="sr">Procure uma especialidade</span>
-      <input id="esp-q" type="search" placeholder="Procure: olho, pele, coração, osso, gato…" autocomplete="off" enterkeyhint="search">
-    </label>
-    <p class="esp-res" id="esp-res" aria-live="polite">Toque numa especialidade para saber mais e agendar.</p>
-  </div>
-  <ul class="esp-lista" id="esp-lista"></ul>
-  <p class="esp-nota">A lista vem do Instagram da Vet Medical. Cada consulta com especialista é agendada pelo WhatsApp; a equipe indica o profissional.</p>
-</section>
+<dialog class="emerg" id="emerg" aria-labelledby="emerg-tit" data-cur="nativo"><p class="pront-rot">sinais de alerta</p><h3 id="emerg-tit">Ele tem algum destes sinais?</h3><p class="emerg-sub">Se tiver, não espere: venha direto ao plantão 24h.</p><div class="emerg-lista" id="emerg-lista"></div><button class="bt bt-linha" type="button" id="emerg-nao">Nenhum destes, voltar</button><button class="redondo fechar" type="button" id="emerg-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
 
-<section class="casa" id="casa" data-secao="casa" aria-labelledby="casa-tit">
-  <div class="casa-topo">
-    <p class="rotulo">A casa</p>
-    <h2 id="casa-tit">Avenida Saturnino de Brito, <em>1310.</em></h2>
-    <p class="casa-lead">Atendimento 24 horas, internação, emergências e cirurgias, com clínico geral e especialidades no mesmo endereço, em Santa Helena.</p>
-  </div>
-  <div class="trilho" id="trilho" tabindex="0" aria-label="Fotos da Vet Medical; arraste para o lado ou use as setas">
-    <figure class="tr-item tr-largo"><img src="assets/img/placa.webp" alt="Placa verde da Vet Medical, Hospital Veterinário, com a pata coral" width="1700" height="1275" loading="lazy" decoding="async"><figcaption>A placa, na Saturnino de Brito</figcaption></figure>
-    <figure class="tr-item"><img src="assets/img/fachada-vm.webp" alt="Fachada do prédio da Vet Medical com o monograma vm na faixa verde" width="1100" height="1467" loading="lazy" decoding="async"><figcaption>O monograma na fachada</figcaption></figure>
-    <figure class="tr-item tr-largo"><img src="assets/img/recepcao.webp" alt="Sala de espera clara, com cadeiras brancas, balança e quadro de um cachorro na parede" width="1400" height="1496" loading="lazy" decoding="async"><figcaption>A sala de espera</figcaption></figure>
-    <div class="tr-item tr-fim">
-      <svg class="tr-pata" aria-hidden="true"><use href="#i-pata"/></svg>
-      <p>Na madrugada, a recepção recebe pela mesma porta.</p>
-      <a class="bt bt-linha" href="#chegar">Como chegar<svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+<!-- V · estrutura -->
+<section class="cap m-vidro" id="estrutura" aria-labelledby="est-tit">
+  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V10C400 30 900 50 1440 20v28Z" fill="currentColor"/></svg></span>
+  <div class="dentro">
+    <div class="cab">
+      <div><p class="rot rv">VI · estrutura</p><h2 class="tit m rv" id="est-tit">Por dentro, cada sala tem <em>uma</em> função.</h2></div>
+      <div class="ctrl rv"><span class="contador" id="sala-cont" aria-live="polite"><b>01</b> / 04</span><button class="redondo" id="sala-ant" aria-label="Sala anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="redondo" id="sala-prox" aria-label="Próxima sala"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <div class="trilho" id="sala-trilho" data-cur="arraste" tabindex="0" aria-label="Salas do hospital, role para o lado">
+      <article class="sala"><img src="img/internacao.webp" width="1200" height="1500" alt="Gato com colar de proteção, sentado e atento" loading="lazy"><div class="txt"><p class="n">01 · internação</p><h3>Internação</h3><p>Para quem precisa ficar: acompanhamento dia e noite, medicação no horário e notícias para o tutor.</p></div></article>
+      <article class="sala"><img src="img/cirurgico.webp" width="1200" height="1500" alt="Mãos de luvas cuidando de um pet sob a luz do centro cirúrgico" loading="lazy"><div class="txt"><p class="n">02 · centro cirúrgico</p><h3>Centro cirúrgico</h3><p>Cirurgias com anestesista e monitorização durante todo o procedimento.</p></div></article>
+      <article class="sala"><img src="img/laboratorio.webp" width="1200" height="1500" alt="Microscópio de laboratório" loading="lazy"><div class="txt"><p class="n">03 · exames</p><h3>Exames</h3><p>Exames de rotina e de urgência que ajudam a equipe a decidir mais rápido.</p></div></article>
+      <article class="sala"><img src="img/recepcao.webp" width="1400" height="1496" alt="Recepção da Vet Medical, com cadeiras e balança" loading="lazy"><div class="txt"><p class="n">04 · recepção</p><h3>Recepção</h3><p>Onde tudo começa, de dia ou de madrugada. A foto é da própria clínica.</p></div></article>
     </div>
   </div>
-  <div class="trilho-ctl">
-    <button type="button" class="tr-bt" id="tr-ant" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
-    <span class="tr-prog" aria-hidden="true"><i id="tr-prog"></i></span>
-    <button type="button" class="tr-bt" id="tr-prox" aria-label="Próxima foto"><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
-  </div>
 </section>
 
-<section class="dicas" id="dicas" data-secao="dicas" aria-labelledby="dicas-tit">
-  <div class="dicas-txt">
-    <p class="rotulo">Do Instagram @vetmedical.vix</p>
-    <h2 id="dicas-tit">Dicas da equipe, <em>do jeito que eles falam.</em></h2>
-    <p>Os posts da Vet Medical ensinam o tutor a ler os sinais do pet. Toque no leque para abrir.</p>
-    <button class="bt bt-linha" type="button" id="leque-bt" aria-expanded="false" aria-controls="leque">Abrir o leque</button>
-  </div>
-  <div class="leque" id="leque">
-    <a class="lq lq1" href="https://www.instagram.com/p/Dg09EHUxUoY/" target="_blank" rel="noopener"><img src="assets/img/arte-1.webp" alt="Post: Sinais de que seu pet está com calor" width="1152" height="1376" loading="lazy" decoding="async"><span>Sinais de calor</span></a>
-    <a class="lq lq2" href="https://www.instagram.com/p/DhGvdTWnwBx/" target="_blank" rel="noopener"><img src="assets/img/arte-3.webp" alt="Post: Como ajudar o seu pet a enfrentar o calor" width="1080" height="1350" loading="lazy" decoding="async"><span>Como ajudar no calor</span></a>
-    <a class="lq lq3" href="https://www.instagram.com/p/DcMgMEhH3MU/" target="_blank" rel="noopener"><img src="assets/img/arte-esp.webp" alt="Post: Especialidades Vet Medical" width="1080" height="1350" loading="lazy" decoding="async"><span>Especialidades</span></a>
-  </div>
-</section>
-
-<section class="aval" id="avaliacoes" data-secao="avaliacoes" aria-labelledby="aval-tit">
-  <div class="aval-nota">
-    <p class="rotulo">No Google</p>
-    <h2 id="aval-tit" aria-label="Nota 4,6 de 5 estrelas no Google"><span class="aval-num" aria-hidden="true">4,6</span></h2>
-    <p class="aval-estrelas" aria-hidden="true"><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg class="meia"><use href="#i-estrela"/></svg></p>
-    <p class="aval-total">735 avaliações de tutores</p>
-    <a class="aval-link" href="https://www.google.com/maps/place/?q=place_id:ChIJp7YMPuwXuAARizw20ROFSWw" target="_blank" rel="noopener">Ver todas no Google<svg aria-hidden="true"><use href="#i-seta"/></svg></a>
-  </div>
-  <div class="baralho" id="baralho" tabindex="0" role="group" aria-roledescription="baralho de avaliações" aria-label="Avaliações; use as setas para passar">
-    <ol class="br-cartas" id="br-cartas"></ol>
-    <div class="br-ctl">
-      <button type="button" class="tr-bt" id="br-ant" aria-label="Avaliação anterior"><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
-      <span class="br-cont" id="br-cont" aria-live="polite">1 de 10</span>
-      <button type="button" class="tr-bt" id="br-prox" aria-label="Próxima avaliação"><svg aria-hidden="true"><use href="#i-seta"/></svg></button>
-    </div>
-    <p class="br-dica">Arraste o cartão para o lado</p>
-  </div>
-</section>
-
-<section class="chegar" id="chegar" data-secao="chegar" aria-labelledby="chegar-tit">
-  <div class="chegar-txt">
-    <p class="rotulo">Como chegar</p>
-    <h2 id="chegar-tit">Santa Helena, <em>Vitória.</em></h2>
-    <ul class="chegar-dados">
-      <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Av. Saturnino de Brito, 1310<br>Santa Helena, Vitória (ES) · 29055-240</span></li>
-      <li><svg aria-hidden="true"><use href="#i-relogio"/></svg><span>Aberto 24 horas, todos os dias</span></li>
-      <li><svg aria-hidden="true"><use href="#i-zap"/></svg><a href="https://wa.me/5527995021742?text=Ol%C3%A1%2C%20Vet%20Medical!%20Quero%20agendar%20uma%20consulta%20para%20o%20meu%20pet." target="_blank" rel="noopener">WhatsApp (27) 99502-1742</a></li>
-      <li><svg aria-hidden="true"><use href="#i-tel"/></svg><a href="tel:+552730294466">Telefone (27) 3029-4466</a></li>
-    </ul>
-    <div class="chegar-bts">
-      <a class="bt bt-coral" href="https://www.google.com/maps/dir/?api=1&amp;destination=Vet%20Medical%2C%20Av.%20Saturnino%20de%20Brito%2C%201310%2C%20Vit%C3%B3ria%20-%20ES" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Rota no Google Maps</a>
-      <a class="bt bt-linha" href="https://waze.com/ul?ll=-20.2969632,-40.2906731&amp;navigate=yes" target="_blank" rel="noopener">Abrir no Waze</a>
+<!-- VI · plantão -->
+<section class="cap m-noite plantao" id="plantao" aria-labelledby="plantao-tit">
+  <img src="img/plantao.webp" width="2600" height="1857" alt="Beagle descansando a cabeça numa almofada escura" loading="lazy">
+  <div class="dentro">
+    <p class="rot rv">VII · plantão 24h</p>
+    <h2 class="tit rv" id="plantao-tit">Às 3 da manhã, o cuidado <em>das 3 da tarde</em>.</h2>
+    <ol class="passos-plantao rv"><li><b>1</b>Chegue direto ou avise no WhatsApp que está a caminho.</li><li><b>2</b>Um veterinário de plantão avalia a urgência assim que vocês entram.</li><li><b>3</b>Se precisar ficar, a internação acompanha dia e noite, e você recebe notícias.</li></ol>
+    <div class="dial rv">
+      <label for="hora-dial"><span>Arraste para escolher a hora</span><span id="hora-dial-v">03:00</span></label>
+      <input type="range" id="hora-dial" min="0" max="23" step="1" value="3" aria-valuetext="3 horas">
+      <p class="resposta" id="hora-resp"></p>
+      <a class="bt bt-coral" style="margin-top:14px" href="https://wa.me/5527995021742?text=Ol%C3%A1!%20%C3%89%20uma%20emerg%C3%AAncia.%20Estou%20indo%20para%20o%20plant%C3%A3o%20com%20meu%20pet." id="hora-bt">Avisar que estou a caminho <svg class="seta" viewBox="0 0 26 12"><path d="M1 6h23M19 1l5 5-5 5"/></svg></a>
     </div>
   </div>
-  <div class="mapa" id="mapa">
-    <button type="button" class="mapa-bt" id="mapa-bt">
-      <span class="mapa-ruas" aria-hidden="true"></span>
-      <span class="mapa-pino" aria-hidden="true"><svg><use href="#i-pata"/></svg></span>
-      <span class="mapa-txt">Tocar para abrir o mapa</span>
-    </button>
+</section>
+
+<!-- VII · equipe -->
+<section class="cap m-papel" id="equipe" aria-labelledby="equipe-tit">
+  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V28C300 4 700 4 1000 20s340 18 440 6v14Z" fill="currentColor"/></svg></span>
+  <div class="dentro equipe">
+    <div class="fotos"><img class="acende" src="img/equipe-1.webp" width="1200" height="1500" alt="Mãos segurando com cuidado um filhote de gato branco" loading="lazy" data-cur="foto"><img class="acende" src="img/equipe-2.webp" width="1200" height="1500" alt="Mãos de luva segurando um filhote de poodle" loading="lazy" data-cur="foto"></div>
+    <div>
+      <p class="rot rv">VIII · equipe</p>
+      <h2 class="tit m rv" id="equipe-tit">As mãos que vão <em>cuidar</em> dele.</h2>
+      <p class="lead rv">Veterinários de plantão, especialistas, anestesia e enfermagem trabalham juntos, no mesmo prédio, a qualquer hora.</p>
+      <div class="frentes rv">
+        <button aria-expanded="true" aria-controls="fr-1">Plantonistas <span aria-hidden="true">+</span></button><div class="resp" id="fr-1"><div><p>Recebem quem chega sem hora marcada, avaliam a urgência e começam o cuidado, de dia ou de madrugada.</p></div></div>
+        <button aria-expanded="false" aria-controls="fr-2">Especialistas <span aria-hidden="true">+</span></button><div class="resp" id="fr-2"><div><p>Onze áreas, do coração à pele, com consulta marcada e retorno acompanhado.</p></div></div>
+        <button aria-expanded="false" aria-controls="fr-3">Anestesia <span aria-hidden="true">+</span></button><div class="resp" id="fr-3"><div><p>Avaliação antes de cada procedimento e acompanhamento do começo ao fim.</p></div></div>
+        <button aria-expanded="false" aria-controls="fr-4">Enfermagem e internação <span aria-hidden="true">+</span></button><div class="resp" id="fr-4"><div><p>Quem fica ao lado do pet internado: medicação, alimentação e conforto no horário.</p></div></div>
+      </div>
+    </div>
   </div>
 </section>
 
+<!-- VIII · fases da vida -->
+<section class="cap m-salvia-cl" id="fases" aria-labelledby="fases-tit">
+  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V16C500 44 940 44 1440 16v32Z" fill="currentColor"/></svg></span>
+  <div class="dentro fases">
+    <div>
+      <p class="rot rv">IX · fases da vida <b>· nada é guardado</b></p>
+      <h2 class="so-leitor" id="fases-tit">O cuidado de cada fase da vida</h2>
+      <form class="frase rv" id="f-form" autocomplete="off">Meu pet é <span class="campo sel escolha"><button type="button" class="gatilho" id="f-esp" value="gata" aria-haspopup="listbox" aria-expanded="false" aria-controls="f-esp-lista" aria-labelledby="f-esp-rot f-esp">uma gata</button><span class="so-leitor" id="f-esp-rot">Espécie:</span><ul class="lista-esp" id="f-esp-lista" role="listbox" aria-label="Espécie" tabindex="-1" hidden><li role="option" id="f-esp-0" data-v="cão" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4C4.5 4 3 6.5 3 9.5c0 1.6.8 2.8 2 3l1-3.5V15c0 3 2.7 5 6 5s6-2 6-5V9l1 3.5c1.2-.2 2-1.4 2-3C21 6.5 19.5 4 17 4c-1.2 0-2 .8-3 .8h-4C9 4.8 8.2 4 7 4Z"/><path d="M10 13h.01M14 13h.01M11 16.5h2"/></svg><span>um cão</span></li><li role="option" id="f-esp-1" data-v="cadela" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4C4.5 4 3 6.5 3 9.5c0 1.6.8 2.8 2 3l1-3.5V15c0 3 2.7 5 6 5s6-2 6-5V9l1 3.5c1.2-.2 2-1.4 2-3C21 6.5 19.5 4 17 4c-1.2 0-2 .8-3 .8h-4C9 4.8 8.2 4 7 4Z"/><path d="M10 13h.01M14 13h.01M11 16.5h2"/></svg><span>uma cadela</span></li><li role="option" id="f-esp-2" data-v="gato" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10 4.5 3.5 9 6.5h6l4.5-3L19 10c.7 1.1 1 2.3 1 3.5 0 4-3.6 6.5-8 6.5s-8-2.5-8-6.5c0-1.2.3-2.4 1-3.5Z"/><path d="M9.5 13h.01M14.5 13h.01M11 16h2M3 15l4 .5M21 15l-4 .5"/></svg><span>um gato</span></li><li role="option" id="f-esp-3" data-v="gata" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10 4.5 3.5 9 6.5h6l4.5-3L19 10c.7 1.1 1 2.3 1 3.5 0 4-3.6 6.5-8 6.5s-8-2.5-8-6.5c0-1.2.3-2.4 1-3.5Z"/><path d="M9.5 13h.01M14.5 13h.01M11 16h2M3 15l4 .5M21 15l-4 .5"/></svg><span>uma gata</span></li></ul></span>, se chama <label class="campo"><input id="f-nome" aria-label="Nome do pet" value="Mel" maxlength="14"></label> e tem <label class="campo"><input id="f-idade" aria-label="Idade em anos" inputmode="numeric" value="9" maxlength="2"></label> anos.</form>
+      <p class="lead" id="f-lead" aria-live="polite"></p>
+      <ul class="ficha" id="f-lista"></ul>
+      <p class="aviso">Orienta, não diagnostica. Não substitui a consulta.</p>
+    </div>
+    <img class="foto acende" src="img/fases.webp" width="1200" height="1500" alt="Gato ruivo de pelo longo deitado, de olhos semicerrados" loading="lazy" data-cur="foto">
+  </div>
+</section>
+
+<!-- X · agenda -->
+<section class="cap m-coral agenda" id="agenda" aria-labelledby="agenda-tit">
+  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V20C360 44 1080 44 1440 20v28Z" fill="currentColor"/></svg></span>
+  <div class="dentro">
+    <div>
+      <p class="rot rv">X · agendar</p>
+      <h2 class="tit m rv" id="agenda-tit">Escolha o cuidado, o dia e <em>a hora</em>.</h2>
+      <p class="lead rv">A recepção confirma pelo WhatsApp. Para emergência, não precisa agendar: venha direto, o plantão é 24 horas.</p>
+      <img class="foto acende" src="img/agenda.webp" width="1500" height="1000" alt="Pata de um cão apoiada nas mãos do tutor" loading="lazy" data-cur="foto">
+    </div>
+    <form class="ficha-ag rv" id="ag" novalidate>
+      <ol class="passos" id="ag-passos"><li aria-current="step"><b>I</b>cuidado</li><li><b>II</b>dia e hora</li><li><b>III</b>seu pet</li><li><b>IV</b>confirmar</li></ol>
+      <div class="etapa" data-e="1"><h3>Do que ele precisa?</h3><div class="opcoes" role="group" aria-label="Tipo de atendimento" id="ag-tipo"></div><div class="opcoes" role="group" aria-label="Especialidade" id="ag-esp" hidden></div></div>
+      <div class="etapa" data-e="2" hidden><h3>Quando fica bom para você?</h3><div class="opcoes" role="group" aria-label="Dia" id="ag-dia"></div><div class="opcoes" role="group" aria-label="Período" id="ag-periodo"></div></div>
+      <div class="etapa" data-e="3" hidden><h3>Conte sobre ele.</h3><div class="opcoes" role="group" aria-label="Espécie" id="ag-esp-pet" style="margin-bottom:16px"></div><div class="campos"><label>Nome do pet<input id="ag-nome" maxlength="20" autocomplete="off"></label><label>Idade (anos)<input id="ag-idade" inputmode="numeric" maxlength="2" autocomplete="off"></label><label style="grid-column:1/-1">Seu nome<input id="ag-tutor" maxlength="40" autocomplete="name"></label></div></div>
+      <div class="etapa" data-e="4" hidden><h3>Confira e envie.</h3><dl class="resumo" id="ag-resumo"></dl><div class="msg" id="ag-msg"></div></div>
+      <div class="rodape-ag"><button class="bt bt-linha" type="button" id="ag-volta" hidden>Voltar</button><span></span><button class="bt bt-petroleo" type="button" id="ag-segue">Continuar <svg class="seta" viewBox="0 0 26 12"><path d="M1 6h23M19 1l5 5-5 5"/></svg></button><a class="bt bt-coral" id="ag-envia" hidden href="#">Enviar no WhatsApp <svg class="seta" viewBox="0 0 26 12"><path d="M1 6h23M19 1l5 5-5 5"/></svg></a><p class="erro" id="ag-erro" aria-live="polite"></p></div>
+    </form>
+  </div>
+</section>
+
+<!-- XI · como chegar -->
+<section class="cap m-vidro" id="chegar" aria-labelledby="chegar-tit">
+  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V24C360 0 1080 0 1440 24v24Z" fill="currentColor"/></svg></span>
+  <div class="dentro chegar">
+    <div>
+      <p class="rot rv">XI · como chegar</p>
+      <h2 class="tit m rv" id="chegar-tit">Av. Saturnino de Brito, <em>1310</em>.</h2>
+      <p class="lead rv">Santa Helena, Vitória (ES). Procure a placa verde com a pata coral.</p>
+      <div class="horas rv"><div><span>Plantão e internação</span><span>24 horas, todos os dias</span></div><div><span>Consultas com especialista</span><span>com hora marcada</span></div><div><span>WhatsApp</span><span>(27) 99502-1742</span></div></div>
+      <div class="bts rv" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px"><a class="bt bt-petroleo" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20Saturnino%20de%20Brito%2C%201310%2C%20Vit%C3%B3ria%20-%20ES&amp;destination_place_id=ChIJp7YMPuwXuAARizw20ROFSWw">Rota no Maps <svg class="seta" viewBox="0 0 26 12"><path d="M1 6h23M19 1l5 5-5 5"/></svg></a><a class="bt bt-linha" href="https://waze.com/ul?q=Av.%20Saturnino%20de%20Brito%2C%201310%2C%20Vit%C3%B3ria&amp;navigate=yes">Waze</a></div>
+    </div>
+    <div class="mapa rv" id="mapa" data-cur="arraste"><canvas id="mapa-c" role="img" aria-label="Esquema do bairro Santa Helena com a Av. Saturnino de Brito e a Vet Medical no número 1310"></canvas><div class="zoom"><button class="redondo" id="mapa-mais" aria-label="Aproximar o mapa"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button><button class="redondo" id="mapa-menos" aria-label="Afastar o mapa"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="redondo" id="mapa-centro" aria-label="Centralizar no hospital"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div><span class="dica">esquema, fora de escala · arraste</span></div>
+  </div>
+</section>
+
+<!-- XII · perguntas -->
+<section class="cap m-papel" id="perguntas" aria-labelledby="perguntas-tit">
+  <span class="curva" aria-hidden="true"><svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 48V14C400 40 1000 44 1440 12v36Z" fill="currentColor"/></svg></span>
+  <div class="dentro">
+    <p class="rot rv">XII · antes de vir</p>
+    <h2 class="tit m rv" id="perguntas-tit">O que os tutores <em>perguntam</em>.</h2>
+    <div class="faq rv" id="faq">
+      <button aria-expanded="false" aria-controls="q1">É uma emergência à noite. O que eu faço? <span aria-hidden="true">+</span></button><div class="resp" id="q1"><div><p>Venha direto: o plantão funciona 24 horas. Se puder, mande uma mensagem no WhatsApp contando o que aconteceu e que está a caminho.</p></div></div>
+      <button aria-expanded="false" aria-controls="q2">Preciso marcar consulta com especialista? <span aria-hidden="true">+</span></button><div class="resp" id="q2"><div><p>Sim. Escolha a especialidade na agenda acima e envie pelo WhatsApp; a recepção confirma o dia e a hora.</p></div></div>
+      <button aria-expanded="false" aria-controls="q3">O que levar na consulta? <span aria-hidden="true">+</span></button><div class="resp" id="q3"><div><p>A carteira de vacinação, exames anteriores, o nome dos remédios que ele usa e, para gatos, a caixa de transporte.</p></div></div>
+      <button aria-expanded="false" aria-controls="q4">Posso visitar meu pet internado? <span aria-hidden="true">+</span></button><div class="resp" id="q4"><div><p>Combine o horário com a equipe da internação pelo WhatsApp.</p></div></div>
+      <button aria-expanded="false" aria-controls="q5">Vocês atendem gatos? <span aria-hidden="true">+</span></button><div class="resp" id="q5"><div><p>Sim. Há medicina felina, com atendimento pensado para gatos.</p></div></div>
+      <button aria-expanded="false" aria-controls="q6">Quais as formas de pagamento? <span aria-hidden="true">+</span></button><div class="resp" id="q6"><div><p>Confirme pelo WhatsApp antes de vir.</p></div></div>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer class="rodape">
-  <div class="rp-marca">
-    <svg class="rp-vm" viewBox="0 0 120 80" aria-hidden="true"><use href="#i-vm"/></svg>
-    <p>Vet Medical<br><span>Hospital Veterinário · 24 horas</span></p>
+<footer class="rod" id="rod">
+  <svg class="vm" viewBox="0 0 560 220" aria-hidden="true"><text class="tr" x="0" y="170" pathLength="1" font-family="Fraunces, Georgia, serif" font-size="210" font-weight="500" letter-spacing="-10">vm</text><circle cx="300" cy="48" r="17"/><circle cx="340" cy="34" r="15"/><circle cx="376" cy="50" r="13"/><circle cx="396" cy="84" r="11"/></svg>
+  <p class="rod-tit">A luz fica acesa. <em>Pode vir.</em></p>
+  <div class="rod-grade">
+    <div><h3>Vet Medical</h3><p>Hospital veterinário 24 horas<br>Av. Saturnino de Brito, 1310<br>Santa Helena · Vitória (ES)</p></div>
+    <div><h3>Contato</h3><p><a href="https://wa.me/5527995021742?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Vet%20Medical.">WhatsApp (27) 99502-1742</a><br><a href="https://www.instagram.com/vetmedical.vix/">Instagram @vetmedical.vix</a></p></div>
+    <div><h3>Navegar</h3><p><a href="#especialidades">Especialidades</a> · <a href="#estrutura">Estrutura</a> · <a href="#agenda">Agendar</a> · <a href="#chegar">Como chegar</a></p></div>
   </div>
-  <div class="rp-col">
-    <p>Av. Saturnino de Brito, 1310, Santa Helena, Vitória (ES)</p>
-    <p><a href="https://www.instagram.com/vetmedical.vix/" target="_blank" rel="noopener">@vetmedical.vix</a></p>
-  </div>
-  <div class="rp-col">
-    <p>Responsável técnico: <span class="a-confirmar">nome e CRMV-ES a confirmar com a clínica</span></p>
-    <p class="rp-legal">Conteúdo informativo. Não substitui a consulta veterinária.</p>
-  </div>
+  <p class="creditos">Prévia de site, não publicada. Fotos de banco do Unsplash (licença Unsplash): Nicolás Pinilla, Zoë Gayah Jonker, Ian Talmacs, Ryunosuke Kikuno, Sueda Güzeldere, Judy Beth Morris, Henry Lai, Hans Ott, Joe Caione, Adrian Vazquez, Ayla Verschueren, Inc inductgroup, James Barker, Ana María Salazar, Alberto Lung, Arseny Togulev, Logan Gutierrez, FLOUFFY, Sandie Peters, Maksym Sirman e Shane. A placa e a recepção são fotos da própria clínica.</p>
 </footer>
-
-<nav class="dock" id="dock" aria-label="Atalhos das seções">
-  <a href="#plantao" data-alvo="plantao"><svg aria-hidden="true"><use href="#i-relogio"/></svg><span>Plantão</span></a>
-  <a href="#especialidades" data-alvo="especialidades"><svg aria-hidden="true"><use href="#i-pata"/></svg><span>Especialidades</span></a>
-  <a href="#casa" data-alvo="casa"><svg aria-hidden="true"><use href="#i-casa"/></svg><span>Casa</span></a>
-  <a href="#avaliacoes" data-alvo="avaliacoes"><svg aria-hidden="true"><use href="#i-estrela"/></svg><span>Avaliações</span></a>
-  <a href="#chegar" data-alvo="chegar"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Chegar</span></a>
-  <i class="dock-marca" id="dock-marca" aria-hidden="true"></i>
-</nav>
-
+<div class="folha-pront" id="folha-pront" aria-hidden="true"></div>
 <script src="js/main.js" defer></script>
 </body>
 </html>
